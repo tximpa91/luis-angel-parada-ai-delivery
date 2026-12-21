@@ -27,8 +27,7 @@ export const projects = [
   {
     title: 'Global Commerce Platform',
     description:
-      'Three brands launched with the same engineering team. My architecture decision brought shared frontend and backend capabilities together with distributed integrations and clear brand boundaries.',
-    meta: '3 live brands · distributed systems · 40 transactional markets',
+      'Three brands, launched with the same engineering team and selling in 40 transactional markets. My architecture decision brought shared frontend and backend capabilities together with clear brand boundaries.',
     link: '/work/commerce-platform',
     cta: 'Explore the platform',
     image: '/assets/commerce-platform.webp',
@@ -39,7 +38,6 @@ export const projects = [
   {
     title: 'AI Engineering Transformation',
     description: 'I run AI-DLC, a delivery workflow in which specialist agents develop and test, and people approve production releases. It connects team practices, reusable skills and shared context.',
-    meta: 'AI-DLC · specialist agents · production releases with human approval',
     link: '/ai-delivery',
     cta: 'Explore the transformation I can lead',
     image: '/assets/ai-delivery-system.webp',
@@ -51,7 +49,6 @@ export const projects = [
     title: 'AI Product Discovery Architecture',
     description:
       'An independent, non-deployed reference architecture for grounded product discovery and governed AI assistance.',
-    meta: 'Bedrock · Claude · LangGraph · FastAPI · RAGAS',
     link: '/work/applied-ai-product-discovery',
     cta: 'Explore the approach',
     image: '/assets/applied-ai-discovery.webp',
@@ -63,7 +60,6 @@ export const projects = [
     title: 'Career Finder: AI Job Search',
     description:
       'A live, invite-only job board I built and run: it searches public employer boards for each profile twice a day, uses Claude for fit estimates and deep research, and keeps a private shortlist.',
-    meta: 'Live product · Claude API · Cloudflare Workers, D1 & Workflows',
     link: 'https://careers.luisangelparada.com/demo',
     external: true,
     cta: 'Try the live demo',
@@ -107,37 +103,22 @@ export const career = [
   },
 ]
 
-export const practices = [
-  {
-    title: 'Engineering leadership',
-    detail: 'Build and scale high-performing engineering teams with ownership, clarity and long-term impact.',
-  },
-  {
-    title: 'AI & delivery',
-    detail: 'Turn emerging technology into working systems through disciplined delivery, experimentation and real-world use.',
-  },
-  {
-    title: 'Platform architecture',
-    detail: 'Own complex distributed platforms across frontend and backend boundaries, queues, workers, data projections and operational recovery.',
-  },
-]
-
 export const spectrum = [
   {
     title: 'Leadership',
-    detail: 'Engineering organisations · roadmaps · vendors · budgets · incident leadership',
+    detail: 'Engineering organisations, roadmaps, vendors, budgets, incident leadership',
   },
   {
     title: 'Applied AI',
-    detail: 'RAG · agents · Bedrock · LangChain · LangGraph · AI-DLC · evaluation · guardrails',
+    detail: 'RAG, agents, Bedrock, LangChain, LangGraph, AI-DLC, evaluation, guardrails',
   },
   {
     title: 'Platforms',
-    detail: 'AWS · Kubernetes · Terraform · Cloudflare · Azure Service Bus · RQ · observability',
+    detail: 'AWS, Kubernetes, Terraform, Cloudflare, Azure Service Bus, RQ, observability',
   },
   {
     title: 'Engineering',
-    detail: 'Python · Go · TypeScript · distributed systems · APIs · data',
+    detail: 'Python, Go, TypeScript, distributed systems, APIs, data',
   },
 ]
 

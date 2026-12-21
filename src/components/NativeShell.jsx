@@ -51,8 +51,7 @@ function useCurrentSection(enabled) {
       frame = 0
       const line = window.innerHeight * 0.35
       const passed = SECTIONS.filter(({ id }) => {
-        // Leadership scope sits above the roles and belongs with them.
-        const element = id === 'career' ? document.querySelector('.pf-leadership') : document.getElementById(id)
+        const element = document.getElementById(id)
         return element && element.getBoundingClientRect().top <= line
       })
       setCurrent(passed.at(-1)?.id || 'top')
