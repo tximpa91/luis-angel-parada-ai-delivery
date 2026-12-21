@@ -53,9 +53,10 @@ function createHtml(pathname) {
   html = html.replace('</head>', `${fontPreloads}  </head>`)
 
   if (pathname === '/') {
+    // The inverse of NATIVE_QUERY in NativeShell.jsx, whose layout hides this image.
     html = html.replace(
       '</head>',
-      '    <link rel="preload" as="image" href="/assets/portfolio-systems.webp" media="(min-width: 1181px)" fetchpriority="high" />\n  </head>',
+      '    <link rel="preload" as="image" href="/assets/portfolio-systems.webp" media="(min-width: 1401px), (min-width: 1181px) and (pointer: fine), (min-width: 1181px) and (pointer: none)" fetchpriority="high" />\n  </head>',
     )
   }
 

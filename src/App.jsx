@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import AIDeliveryPage from './pages/AIDeliveryPage.jsx'
 import ExecutiveSummary from './components/ExecutiveSummary.jsx'
-import NativeShell, { CareerList, isNativeLayout, useNativeLayout } from './components/NativeShell.jsx'
+import NativeShell, { CareerList, isNativeLayout, NATIVE_QUERY, useNativeLayout } from './components/NativeShell.jsx'
 import PlatformDeepDive, { PlatformSectionNav } from './components/PlatformDeepDive.jsx'
 import { career, caseStudies, leadershipScope, practices, projects, spectrum } from './data/portfolio.js'
 import { engagementOptions, professionalProfile } from './data/profile.js'
@@ -214,7 +214,8 @@ function PortfolioHome() {
             <span className="pf-orbit pf-orbit--one" />
             <span className="pf-orbit pf-orbit--two" />
             <picture>
-              <source media="(max-width: 760px)" srcSet="/assets/portfolio-systems-mobile.webp" type="image/webp" />
+              {/* The iPhone and iPad layout hides this artwork, so give it an empty image instead of a download. */}
+              <source media={NATIVE_QUERY} srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
               <img
                 src="/assets/portfolio-systems.webp"
                 alt=""
