@@ -5,7 +5,7 @@ import ExecutiveSummary from './components/ExecutiveSummary.jsx'
 import NativeShell, { CareerList, Icon, isNativeLayout, NATIVE_QUERY, useNativeLayout } from './components/NativeShell.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
 import PlatformDeepDive, { PlatformSectionNav } from './components/PlatformDeepDive.jsx'
-import { career, caseStudies, leadershipScope, practices, projects, spectrum } from './data/portfolio.js'
+import { career, caseStudies, leadershipScope, projects, spectrum } from './data/portfolio.js'
 import { contactCard, engagementOptions, professionalProfile } from './data/profile.js'
 import { getSeoForPath, getStructuredData, routeSeo } from './seo.js'
 import { followTheme } from './theme.js'
@@ -132,7 +132,6 @@ function PortfolioHeader({ compact = false }) {
     ['Work', '/#work'],
     ['Career', '/#career'],
     ['Leadership', '/leadership-profile'],
-    ['Practice', '/#practice'],
     ['About', '/#about'],
   ]
 
@@ -168,32 +167,7 @@ function PortfolioHeader({ compact = false }) {
 
 function PortfolioHome() {
   const native = useNativeLayout()
-  const leadership = (
-    <section className="pf-leadership" aria-labelledby="leadership-scope-title">
-      <div className="pf-leadership-heading">
-        <div>
-          <p className="pf-eyebrow">Leadership scope</p>
-          <h2 id="leadership-scope-title">Manager of managers.<br />Operator of systems.</h2>
-        </div>
-        <div>
-          <p>I connect organisation design, platform architecture and delivery economics, then stay accountable when the system is under pressure.</p>
-          <RouteLink className="pf-text-link" to="/leadership-profile">Read the full profile <Arrow /></RouteLink>
-        </div>
-      </div>
-      <div className="pf-leadership-grid">
-        {leadershipScope.map((item) => (
-          <article key={item.label}>
-            <strong>{item.value}</strong>
-            <span>{item.label}</span>
-            <p>{item.detail}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  )
 
-  // On iPhone and iPad the case studies come first; native.css mirrors this order
-  // for the pre-rendered HTML.
   return (
     <div className="pf-shell pf-native">
       <PortfolioHeader />
@@ -230,15 +204,12 @@ function PortfolioHome() {
           </div>
         </section>
 
-        {native ? null : leadership}
-
         <section className="pf-section pf-work" id="work">
           <div className="pf-section-heading">
             <div>
               <p className="pf-eyebrow">Selected work</p>
               <h2>Systems that make<br />ambition operational.</h2>
             </div>
-            <p>Explore the experience and technical thinking I bring to your organisation: ownership of a three-brand distributed platform, AI engineering transformation, an independent AI product-discovery reference architecture, and Career Finder, a live AI job-search product I built and run.</p>
           </div>
           <div className="pf-projects">
             {projects.map((project) => (
@@ -246,7 +217,6 @@ function PortfolioHome() {
                 <div className="pf-project-copy">
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
-                  <small>{project.meta}</small>
                   <RouteLink className="pf-project-link" to={project.link}>
                     {project.cta} <Arrow diagonal />
                   </RouteLink>
@@ -267,44 +237,35 @@ function PortfolioHome() {
           </div>
         </section>
 
-        {native ? leadership : null}
-
         <section className="pf-section pf-career" id="career">
-          <div className="pf-career-intro">
-            <p className="pf-eyebrow">Career</p>
-            <h2>A decade building software, platforms and teams.</h2>
-            <p>From hands-on product engineering to global digital leadership.</p>
-            <RouteLink className="pf-text-link" to="/leadership-profile">Open leadership profile <Arrow /></RouteLink>
+          <div className="pf-section-heading">
+            <div>
+              <p className="pf-eyebrow">Leadership and career</p>
+              <h2>Manager of managers.<br />Operator of systems.</h2>
+            </div>
+            <div>
+              <p>I connect organisation design, platform architecture and delivery economics, then stay accountable when the system is under pressure.</p>
+              <RouteLink className="pf-text-link" to="/leadership-profile">Read the full profile <Arrow /></RouteLink>
+            </div>
           </div>
-          {native ? <CareerList /> : <ol className="pf-timeline">
-            {career.map((entry) => (
-              <li key={`${entry.date}-${entry.role}`}>
-                <span className="pf-date">{entry.date}</span>
-                <span className="pf-timeline-dot" aria-hidden="true" />
-                <div className="pf-role">
-                  <h3>{entry.role}</h3>
-                  <span>{entry.company}</span>
-                </div>
-                <p>{entry.detail}</p>
-              </li>
-            ))}
-          </ol>}
-        </section>
-
-        <section className="pf-practice" id="practice">
-          <div className="pf-practice-heading">
-            <p className="pf-eyebrow">Practice</p>
-            <h2>Leadership that stays close to the system.</h2>
-            <p>I lead through clear operating models, technical depth and evidence to connect people, architecture and outcomes.</p>
-          </div>
-          <div className="pf-practice-grid">
-            {practices.map((item) => (
-              <article key={item.title}>
-                <h3>{item.title}</h3>
+          <div className="pf-leadership-grid">
+            {leadershipScope.map((item) => (
+              <article key={item.label}>
+                <strong>{item.value}</strong>
+                <span>{item.label}</span>
                 <p>{item.detail}</p>
               </article>
             ))}
           </div>
+          {native ? <CareerList /> : <ol className="pf-roles">
+            {career.map((entry) => (
+              <li key={`${entry.date}-${entry.role}`}>
+                <span>{entry.date}</span>
+                <h3>{entry.role}</h3>
+                <p>{entry.company.replaceAll(' · ', ', ')}</p>
+              </li>
+            ))}
+          </ol>}
         </section>
 
         <section className="pf-section pf-about" id="about">
@@ -313,9 +274,8 @@ function PortfolioHome() {
             <h2>Technology is the medium. Better systems are the work.</h2>
           </div>
           <div className="pf-about-copy">
-            <p>I am a platform owner, engineering leader and hands-on builder based in Switzerland. My work connects product ambition, platform architecture, delivery discipline and applied AI so teams can move faster without losing control.</p>
+            <p>I stay close to the system. I lead through clear operating models, technical depth and evidence, so teams can move faster without losing control.</p>
             <dl>
-              <div><dt>Current role</dt><dd>Global Head of Digital Engineering</dd></div>
               <div><dt>Education</dt><dd>B.Sc. Software Engineering</dd></div>
               <div><dt>Languages</dt><dd>Spanish, native<br />English, C1</dd></div>
               <div><dt>Location</dt><dd>Switzerland, Permit B</dd></div>
@@ -343,7 +303,6 @@ function PortfolioHome() {
           </div>
           <nav aria-label="Contact links">
             <a href={LINKEDIN_PROFILE} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow diagonal /></a>
-            <RouteLink to="/leadership-profile">Leadership profile <Arrow diagonal /></RouteLink>
             <a href={SOURCE_REPOSITORY} target="_blank" rel="noreferrer">View source <Arrow diagonal /></a>
             <a href={`mailto:${EMAIL}`}>Email <Arrow diagonal /></a>
           </nav>
