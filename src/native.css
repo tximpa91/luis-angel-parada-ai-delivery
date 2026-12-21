@@ -24,8 +24,8 @@
     scroll-padding-top: calc(var(--nt-bar-height) + 16px);
   }
 
-  @media screen and (prefers-color-scheme: dark) {
-    :root:has(.pf-native) {
+  @media screen {
+    :root[data-theme="dark"]:has(.pf-native) {
       --nt-ground: #090d14;
       --nt-group: #161d29;
       --nt-text: #f3f5f8;
@@ -37,7 +37,7 @@
       --nt-art: #dfe5ee;
     }
     /* Lift the sheet off the page, since the dimmed page is nearly the same colour. */
-    .nt-sheet { --nt-ground: #141b27; --nt-group: #202a3a; --nt-separator: #344055; --nt-press: #2b374a; }
+    [data-theme="dark"] .nt-sheet { --nt-ground: #141b27; --nt-group: #202a3a; --nt-separator: #344055; --nt-press: #2b374a; }
   }
 
   body.portfolio-mode:has(.pf-native) {
@@ -111,6 +111,7 @@
 
   .nt-mark { display: grid; width: 44px; height: 44px; place-items: center; justify-self: start; }
   .nt-back { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; margin-left: -8px; color: var(--nt-tint); font-size: 17px; }
+  .nt-bar .theme-toggle { grid-column: 3; justify-self: end; }
   .nt-bar-title { grid-column: 2; font-size: 17px; font-weight: 600; opacity: 0; transition: opacity 180ms ease; }
   .nt-bar--titled .nt-bar-title { opacity: 1; }
 

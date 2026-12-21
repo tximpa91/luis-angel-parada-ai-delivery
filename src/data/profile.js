@@ -10,6 +10,26 @@ export const professionalProfile = {
   dateModified: '2026-12-21T19:32:49Z',
 }
 
+// Every figure repeats a confirmed fact from portfolio.js and commercePlatform.js.
+export const contactCard = {
+  position: 'Platform owner and engineering leader',
+  title: 'Global Head of Digital Engineering, Switzerland',
+  summary:
+    'I own the shared commerce platform behind three brand launches, from architecture to operations, and lead the engineering organisation that delivers it.',
+  layers: [
+    { id: 'markets', label: '40 markets', detail: 'Selling online' },
+    { id: 'brands', label: 'Three brands', detail: 'Launched with the same team' },
+    { id: 'platform', label: 'One shared platform', detail: 'Frontend, backend and infrastructure' },
+    { id: 'team', label: '26 people in six countries', detail: 'Five managers across engineering and delivery' },
+  ],
+  links: [
+    { to: '/work/commerce-platform', label: 'The platform I own', detail: 'Architecture, decisions and operations' },
+    { to: '/leadership-profile', label: 'Leadership profile', detail: 'Experience, roles and contracts' },
+    { to: '/ai-delivery', label: 'AI transformation', detail: 'How I bring AI into engineering delivery' },
+    { to: '/', label: 'Full portfolio', detail: 'All selected work' },
+  ],
+}
+
 export const engagementOptions = [
   {
     title: 'Permanent engineering leadership',

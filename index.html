@@ -12,6 +12,20 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f6f2" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090d14" />
+    <script>
+      // Apply the saved appearance before the first paint. Keep in step with src/theme.js.
+      (function () {
+        var stored = null
+        try { stored = localStorage.getItem('theme') } catch (error) { /* Storage is blocked. */ }
+        var chosen = stored === 'light' || stored === 'dark'
+        var theme = chosen ? stored : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = theme
+        if (!chosen || location.pathname.indexOf('/ai-delivery') === 0) return
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+          meta.content = theme === 'dark' ? '#090d14' : '#f6f6f2'
+        })
+      })()
+    </script>
     <link rel="icon" type="image/svg+xml" href="/assets/lap-brand-mark.svg" />
     <link rel="apple-touch-icon" href="/assets/app-icon-180.png" />
     <link rel="manifest" href="/manifest.json" />

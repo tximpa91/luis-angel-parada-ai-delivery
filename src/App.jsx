@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import AIDeliveryPage from './pages/AIDeliveryPage.jsx'
 import ExecutiveSummary from './components/ExecutiveSummary.jsx'
-import NativeShell, { CareerList, isNativeLayout, NATIVE_QUERY, useNativeLayout } from './components/NativeShell.jsx'
+import NativeShell, { CareerList, Icon, isNativeLayout, NATIVE_QUERY, useNativeLayout } from './components/NativeShell.jsx'
+import ThemeToggle from './components/ThemeToggle.jsx'
 import PlatformDeepDive, { PlatformSectionNav } from './components/PlatformDeepDive.jsx'
 import { career, caseStudies, leadershipScope, practices, projects, spectrum } from './data/portfolio.js'
-import { engagementOptions, professionalProfile } from './data/profile.js'
+import { contactCard, engagementOptions, professionalProfile } from './data/profile.js'
 import { getSeoForPath, getStructuredData, routeSeo } from './seo.js'
+import { followTheme } from './theme.js'
 
 const EMAIL = 'luisparada364@icloud.com'
 const LINKEDIN_PROFILE = 'https://www.linkedin.com/in/luis-angel-parada/'
@@ -122,14 +124,18 @@ function usePortfolioEffects(pathname) {
 // Match the browser toolbar and the Home Screen app to the page background.
 function useThemeColor(pathname) {
   useEffect(() => {
-    const queries = [NATIVE_QUERY, '(prefers-color-scheme: dark)'].map((query) => window.matchMedia(query))
+    const layout = window.matchMedia(NATIVE_QUERY)
     const update = () => {
       const { backgroundColor } = getComputedStyle(document.body)
       document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.content = backgroundColor })
     }
     update()
-    queries.forEach((query) => query.addEventListener('change', update))
-    return () => queries.forEach((query) => query.removeEventListener('change', update))
+    layout.addEventListener('change', update)
+    window.addEventListener('themechange', update)
+    return () => {
+      layout.removeEventListener('change', update)
+      window.removeEventListener('themechange', update)
+    }
   }, [pathname])
 }
 
@@ -164,17 +170,20 @@ function PortfolioHeader({ compact = false }) {
         ))}
         <a className="pf-nav-cta" href={`mailto:${EMAIL}`} onClick={() => setOpen(false)}>Let’s talk <Arrow diagonal /></a>
       </nav>
-      <a className="pf-header-cta" href={`mailto:${EMAIL}`}>Let’s talk <Arrow diagonal /></a>
-      <button
-        className="pf-menu"
-        type="button"
-        aria-expanded={open}
-        aria-label={open ? 'Close navigation' : 'Open navigation'}
-        onClick={() => setOpen((value) => !value)}
-      >
-        <span />
-        <span />
-      </button>
+      <div className="pf-header-tools">
+        <ThemeToggle />
+        <a className="pf-header-cta" href={`mailto:${EMAIL}`}>Let’s talk <Arrow diagonal /></a>
+        <button
+          className="pf-menu"
+          type="button"
+          aria-expanded={open}
+          aria-label={open ? 'Close navigation' : 'Open navigation'}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span />
+          <span />
+        </button>
+      </div>
     </header>
   )
 }
@@ -634,42 +643,39 @@ function LeadershipProfile() {
 
 function ContactCardPage() {
   return (
-    <div className="pf-shell pf-card-shell">
+    <div className="pf-shell pf-native pf-card-shell">
       <PortfolioHeader compact />
+      <NativeShell page={{ title: 'Luis Parada' }} path="/card" email={EMAIL} linkedin={LINKEDIN_PROFILE} Link={RouteLink} />
       <main id="top" className="pf-card-main">
         <section className="pf-card" aria-labelledby="card-name">
-          <div className="pf-card-topline">
-            <span>Digital contact card</span>
-            <span>Based in Switzerland</span>
-          </div>
-          <div className="pf-card-layout">
-            <div className="pf-card-intro">
-              <img className="pf-card-mark" src="/assets/lap-brand-mark.svg" alt="" width="128" height="128" aria-hidden="true" />
-              <p className="pf-eyebrow">Good to meet you</p>
-              <h1 id="card-name">Luis<br /><span>Parada</span></h1>
-              <p className="pf-card-position">Engineering leadership for complex platforms and applied AI.</p>
-              <p className="pf-card-summary">
-                I lead engineering organisations, own distributed systems and help teams turn AI ambition into dependable delivery.
-              </p>
-              <div className="pf-card-actions">
-                <a className="pf-button pf-button--primary" href="/luis-angel-parada.vcf" download="Luis-Parada.vcf">
-                  Save my contact <span className="pf-card-download" aria-hidden="true">↓</span>
-                </a>
-                <a className="pf-button pf-card-email" href={`mailto:${EMAIL}?subject=Great%20to%20meet%20you`}>
-                  Send an email <Arrow diagonal />
-                </a>
-              </div>
-              <p className="pf-card-hint">Keep this page handy, or save my details to your contacts.</p>
+          <div className="pf-card-intro">
+            <h1 id="card-name">Luis Parada</h1>
+            <p className="pf-card-position">{contactCard.position}</p>
+            <p className="pf-card-title">{contactCard.title}</p>
+            <p className="pf-card-summary">{contactCard.summary}</p>
+            <div className="pf-card-actions">
+              <a className="pf-button pf-button--primary" href="/luis-angel-parada.vcf" download="Luis-Parada.vcf">Save my contact</a>
+              <a className="pf-button pf-card-secondary" href={`mailto:${EMAIL}?subject=Great%20to%20meet%20you`}>Email</a>
+              <a className="pf-button pf-card-secondary" href={LINKEDIN_PROFILE} target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
-            <nav className="pf-card-links" aria-label="Explore Luis Parada's work and profile">
-              <div className="pf-card-links-heading"><span>Explore</span><span>01 to 04</span></div>
-              <RouteLink to="/" className="pf-card-link"><span><small>01 / Overview</small><strong>Portfolio</strong></span><Arrow diagonal /></RouteLink>
-              <RouteLink to="/leadership-profile" className="pf-card-link"><span><small>02 / Leadership</small><strong>Engineering leadership</strong></span><Arrow diagonal /></RouteLink>
-              <RouteLink to="/ai-delivery" className="pf-card-link"><span><small>03 / Applied AI</small><strong>AI transformation</strong></span><Arrow diagonal /></RouteLink>
-              <a href={LINKEDIN_PROFILE} className="pf-card-link" target="_blank" rel="noopener noreferrer"><span><small>04 / Connect</small><strong>LinkedIn</strong></span><Arrow diagonal /></a>
-              <p className="pf-card-links-note">Platforms · Teams · AI delivery</p>
-            </nav>
           </div>
+
+          <ol className="pf-stack" aria-label="What I own, from the markets served down to the team behind it">
+            {contactCard.layers.map((layer) => (
+              <li className={`pf-stack-layer pf-stack-layer--${layer.id}`} key={layer.id}>
+                <strong>{layer.label}</strong>
+                <span>{layer.detail}</span>
+              </li>
+            ))}
+          </ol>
+
+          <nav className="pf-card-links" aria-label="Explore Luis Parada's work and profile">
+            {contactCard.links.map((link) => (
+              <RouteLink to={link.to} className="pf-card-link" key={link.to}>
+                <span><strong>{link.label}</strong><small>{link.detail}</small></span><Icon name="chevron" />
+              </RouteLink>
+            ))}
+          </nav>
         </section>
       </main>
       <PortfolioFooter />
@@ -700,6 +706,7 @@ function App({ initialPathname }) {
   const [pathname] = usePathname(initialPathname)
   usePortfolioEffects(pathname)
   useThemeColor(pathname)
+  useEffect(followTheme, [])
 
   useEffect(() => {
     const seo = getSeoForPath(pathname)

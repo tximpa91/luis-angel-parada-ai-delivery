@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { career, projects } from '../data/portfolio.js'
+import ThemeToggle from './ThemeToggle.jsx'
 
 // Keep in step with the media query that wraps native.css.
 export const NATIVE_QUERY = '(max-width: 1180px), (max-width: 1400px) and (pointer: coarse)'
@@ -84,6 +85,21 @@ function useTitleVisible() {
   return visible
 }
 
+// iPhone Safari colours the area behind its toolbar from the tab bar, and only
+// reads it again when the bar is laid out afresh.
+function useToolbarColor(navRef) {
+  useEffect(() => {
+    const redraw = () => {
+      const nav = navRef.current
+      if (!nav) return
+      nav.style.display = 'none'
+      requestAnimationFrame(() => requestAnimationFrame(() => { nav.style.display = '' }))
+    }
+    window.addEventListener('themechange', redraw)
+    return () => window.removeEventListener('themechange', redraw)
+  }, [navRef])
+}
+
 function ContactSheet({ sheetRef, email, linkedin, Link }) {
   const drag = useRef(null)
   const close = () => sheetRef.current?.close()
@@ -140,16 +156,20 @@ function ContactSheet({ sheetRef, email, linkedin, Link }) {
 }
 
 // One navigation, two shapes: a tab bar on iPhone and a sidebar on iPad.
-export default function NativeShell({ study, path, email, linkedin, Link }) {
-  const section = useCurrentSection(!study)
+// Pages other than the homepage pass a back link and a title.
+export default function NativeShell({ study, page, path, email, linkedin, Link }) {
+  const inner = Boolean(study || page)
+  const section = useCurrentSection(!inner)
   const titleVisible = useTitleVisible()
   const sheetRef = useRef(null)
-  const current = study ? 'work' : section
-  const title = study ? study.breadcrumbLabel : SECTIONS.find(({ id }) => id === current).label
-  const barTitle = !study && current === 'top' ? 'Luis Parada' : title
+  const navRef = useRef(null)
+  useToolbarColor(navRef)
+  const current = study ? 'work' : page ? null : section
+  const title = study?.breadcrumbLabel || page?.title || SECTIONS.find(({ id }) => id === current).label
+  const barTitle = current === 'top' ? 'Luis Parada' : title
 
   const goTop = (event) => {
-    if (study) return
+    if (inner) return
     event.preventDefault()
     window.scrollTo({ top: 0, behavior: 'smooth' })
     window.history.replaceState({}, '', '/')
@@ -158,13 +178,14 @@ export default function NativeShell({ study, path, email, linkedin, Link }) {
   return (
     <>
       <header className={`nt-bar${titleVisible ? ' nt-bar--titled' : ''}`}>
-        {study
-          ? <Link className="nt-back" to="/#work"><Icon name="back" />Work</Link>
+        {inner
+          ? <Link className="nt-back" to={study ? '/#work' : '/'}><Icon name="back" />{study ? 'Work' : 'Home'}</Link>
           : <a className="nt-mark" href="/" onClick={goTop} aria-label="Luis Parada, back to top"><img src="/assets/lap-brand-mark.svg" alt="" width="34" height="34" /></a>}
         <span className="nt-bar-title" aria-hidden="true">{barTitle}</span>
+        <ThemeToggle />
       </header>
 
-      <nav className="nt-nav" aria-label="Main">
+      <nav className="nt-nav" aria-label="Main" ref={navRef}>
         <a className="nt-nav-brand" href="/" onClick={goTop}>
           <img src="/assets/lap-brand-mark.svg" alt="" width="36" height="36" />Luis Parada
         </a>
@@ -178,9 +199,9 @@ export default function NativeShell({ study, path, email, linkedin, Link }) {
             }
             return (
               <li key={id}>
-                {id === 'top' && !study
+                {id === 'top' && !inner
                   ? <a {...props} href="/" onClick={goTop}>{content}</a>
-                  : study
+                  : inner
                     ? <Link {...props} to={id === 'top' ? '/' : `/#${id}`}>{content}</Link>
                     : <a {...props} href={`#${id}`}>{content}</a>}
                 {id === 'work' && (
