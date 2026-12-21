@@ -21,9 +21,9 @@ export const routeSeo = {
   '/': {
     title: 'Luis Parada | Head of Engineering & AI | Switzerland',
     description:
-      'Engineering leader in Switzerland for global teams, distributed platforms and AI transformation. Explore my experience, leadership roles and contract work.',
-    shareTitle: 'Luis Parada | Engineering Leadership & Applied AI',
-    shareDescription: 'I lead engineering organisations, own complex platforms and help teams turn applied AI into working systems.',
+      'Platform owner and engineering leader in Switzerland: distributed platforms, global teams and AI transformation. Explore my experience, roles and contracts.',
+    shareTitle: 'Luis Parada | Platform Owner & Engineering Leader',
+    shareDescription: 'I own platforms, lead engineering teams and turn applied AI into working systems.',
     image: '/assets/luis-parada-social-v2.png',
     imageAlt: 'Luis Parada social card: engineering leadership, complex platforms and AI transformation',
     imageWidth: 1200,
@@ -38,7 +38,7 @@ export const routeSeo = {
     description:
       'Head, Director and Applied AI leadership for Switzerland and remote Europe. Explore Luis Parada’s team, platform and transformation experience.',
     shareTitle: 'Engineering Leadership | Luis Parada',
-    shareDescription: 'Engineering leader for complex distributed platforms, global teams and applied AI transformation.',
+    shareDescription: 'Platform owner and engineering leader for distributed platforms, global teams and applied AI transformation.',
     image: '/assets/luis-parada-social-v2.png',
     imageAlt: 'Luis Parada social card: engineering leadership, complex platforms and AI transformation',
     imageWidth: 1200,

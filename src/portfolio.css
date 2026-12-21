@@ -156,6 +156,8 @@ body.ai-mode {
   transform-origin: left;
 }
 
+.pf-nowrap { white-space: nowrap; }
+
 .pf-header-tools { display: flex; align-items: center; justify-self: end; gap: 10px; }
 
 /* A switch with a 44px target around a 52 by 30px track. */
@@ -247,7 +249,6 @@ body.ai-mode {
 
 .pf-kicker,
 .pf-eyebrow,
-.pf-project-index,
 .pf-date,
 .pf-spectrum-title,
 .pf-case-chapters article > span {
@@ -394,28 +395,6 @@ body.ai-mode {
 
 .pf-orbit--one { top: 14%; left: 6%; }
 .pf-orbit--two { right: 4%; bottom: 13%; }
-
-.pf-hero-note {
-  position: absolute;
-  right: var(--pf-gutter);
-  bottom: 24px;
-  display: flex;
-  gap: 20px;
-  color: var(--pf-slate);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.pf-hero-note span + span::before {
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  margin: 0 20px 2px 0;
-  background: var(--pf-blue);
-  content: '';
-}
 
 @keyframes pf-float {
   0%, 100% { transform: translate(-3%, 0); }
@@ -684,7 +663,6 @@ body.ai-mode {
 .pf-project--dark .pf-project-copy { border-color: var(--pf-line-dark); }
 .pf-project--dark .pf-project-copy > p { color: #bdc5d0; }
 .pf-project--dark .pf-project-copy small { color: #8e99a9; }
-.pf-project--dark .pf-project-index { color: #6f9bff; }
 .pf-project--dark .pf-project-media { background: #0d131e; }
 .pf-project--dark .pf-project-media::before { border-color: var(--pf-line-dark); }
 
@@ -784,9 +762,9 @@ body.ai-mode {
   margin: 0 auto;
 }
 
-.pf-practice-heading .pf-eyebrow { grid-column: 1 / -1; }
+.pf-practice-heading .pf-eyebrow { grid-column: 1 / -1; color: #aeb7c4; }
 .pf-practice-heading h2 { font-size: clamp(58px, 6.4vw, 104px); line-height: 0.93; }
-.pf-practice-heading > p { margin: 0; color: #aeb7c4; font-size: 19px; line-height: 1.6; }
+.pf-practice-heading > p:not(.pf-eyebrow) { margin: 0; color: #aeb7c4; font-size: 19px; line-height: 1.6; }
 
 .pf-practice-grid {
   display: grid;
@@ -797,15 +775,13 @@ body.ai-mode {
 }
 
 .pf-practice-grid article {
-  min-height: 340px;
   padding: 30px clamp(24px, 3vw, 48px) 36px 0;
   border-right: 1px solid var(--pf-line-dark);
 }
 
 .pf-practice-grid article + article { padding-left: clamp(24px, 3vw, 48px); }
 .pf-practice-grid article:last-child { border-right: 0; }
-.pf-practice-grid article > span { color: var(--pf-accent); font-family: var(--pf-serif); font-size: 36px; }
-.pf-practice-grid h3 { margin: 88px 0 20px; font-size: 22px; font-weight: 600; }
+.pf-practice-grid h3 { margin: 0 0 16px; font-size: 22px; font-weight: 600; }
 .pf-practice-grid p { max-width: 380px; margin: 0; color: #9fa9b8; line-height: 1.65; }
 
 .pf-about {
@@ -1122,8 +1098,7 @@ body.ai-mode {
 
 .pf-profile-section-heading {
   display: grid;
-  grid-template-columns: minmax(180px, .35fr) minmax(0, 1fr);
-  gap: 7vw;
+  grid-template-columns: 24% minmax(0, 1fr);
   align-items: start;
 }
 
@@ -1141,9 +1116,8 @@ body.ai-mode {
   border-left: 1px solid var(--pf-line);
 }
 
-.pf-profile-remit article { min-height: 260px; padding: 28px; border-right: 1px solid var(--pf-line); border-bottom: 1px solid var(--pf-line); }
-.pf-profile-remit article > span { color: var(--pf-accent); font-size: 11px; font-weight: 700; letter-spacing: .14em; }
-.pf-profile-remit h3 { margin: 46px 0 20px; font-family: var(--pf-serif); font-size: 36px; font-weight: 400; letter-spacing: -.03em; }
+.pf-profile-remit article { padding: 32px 28px; border-right: 1px solid var(--pf-line); border-bottom: 1px solid var(--pf-line); }
+.pf-profile-remit h3 { margin: 0 0 16px; font-family: var(--pf-serif); font-size: 36px; font-weight: 400; letter-spacing: -.03em; }
 .pf-profile-remit p { margin: 0; color: var(--pf-slate); line-height: 1.65; }
 .pf-profile-remit .pf-text-link { max-width: 100%; margin-top: 24px; }
 
@@ -1183,17 +1157,6 @@ body.ai-mode {
 
 .pf-not-found { min-height: 90svh; padding: 180px var(--pf-gutter) 100px; }
 .pf-not-found h1 { max-width: 900px; margin: 24px 0 44px; font-size: clamp(64px, 8vw, 120px); line-height: .92; }
-
-[data-reveal] {
-  opacity: 0.001;
-  transform: translateY(12px);
-  transition: opacity 650ms ease var(--delay, 0ms), transform 650ms cubic-bezier(.2,.75,.2,1) var(--delay, 0ms);
-}
-
-[data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
 
 .pf-shell a:focus-visible,
 .pf-shell button:focus-visible {
@@ -1281,8 +1244,6 @@ body.ai-mode {
   .pf-hero-art img { width: 100%; max-width: 100%; transform: none; animation: none; }
   .pf-hero-art::before { inset: 6% 2% 14% 7%; }
   .pf-hero-art::after { inset: 14% 8% 4% 0; }
-  .pf-hero-note { display: none; }
-
   .pf-proof { grid-template-columns: repeat(2, 1fr); }
   .pf-proof-item { min-height: 150px; padding: 25px 18px; }
   .pf-proof-item:nth-child(2) { border-right: 1px solid var(--pf-line); }
@@ -1320,8 +1281,7 @@ body.ai-mode {
   .pf-practice { padding-block: 88px; }
   .pf-practice-heading h2 { font-size: 56px; }
   .pf-practice-grid { grid-template-columns: 1fr; margin-top: 64px; }
-  .pf-practice-grid article, .pf-practice-grid article + article { min-height: 260px; padding: 28px 0 32px; border-right: 0; border-bottom: 1px solid var(--pf-line-dark); }
-  .pf-practice-grid h3 { margin-top: 54px; }
+  .pf-practice-grid article, .pf-practice-grid article + article { padding: 28px 0 32px; border-right: 0; border-bottom: 1px solid var(--pf-line-dark); }
 
   .pf-about { grid-template-columns: 1fr; gap: 28px; }
   .pf-about-copy { padding-top: 0; }
@@ -1395,7 +1355,6 @@ body.ai-mode {
   .pf-profile-section { padding-block: 82px; }
   .pf-profile-section-heading h2 { font-size: 50px; }
   .pf-profile-remit { grid-template-columns: 1fr; margin-top: 48px; }
-  .pf-profile-remit article { min-height: 220px; }
   .pf-profile-experience ol { margin-top: 48px; }
   .pf-profile-experience li { grid-template-columns: 1fr; gap: 14px; }
   .pf-profile-close { padding-block: 82px; }
@@ -1411,7 +1370,6 @@ body.ai-mode {
   .pf-profile-shell .pf-footer,
   .pf-profile-actions,
   .pf-profile-close .pf-button { display: none; }
-  .pf-profile-shell [data-reveal] { opacity: 1; transform: none; }
   .pf-profile-hero { padding-top: 40px; padding-bottom: 48px; }
   .pf-profile-heading { margin-top: 40px; }
   .pf-profile-heading h1 { font-size: 64px; }
@@ -1424,5 +1382,4 @@ body.ai-mode {
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle-knob { transition: none; }
   .pf-hero-art img { animation: none; }
-  [data-reveal] { opacity: 1; transform: none; transition: none; }
 }

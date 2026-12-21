@@ -53,7 +53,8 @@
 .pf-stack-layer--platform { padding-block: 34px; border-color: var(--pf-blue); background: var(--pf-blue); color: white; flex-grow: 2; }
 .pf-stack-layer--platform strong { font-family: var(--pf-serif); font-size: clamp(28px, 2.6vw, 36px); font-weight: 400; letter-spacing: -.025em; line-height: 1.12; }
 .pf-stack-layer--platform span { margin-top: 6px; color: white; font-size: 16px; }
-.pf-stack-layer--team { border-top: 0; border-bottom: 1px solid var(--pf-slate); }
+.pf-stack-layer--delivery { border-top: 0; }
+.pf-stack-layer--team { border-bottom: 1px solid var(--pf-slate); }
 
 .pf-card-links { border-top: 1px solid var(--pf-line); }
 .pf-card-link { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--pf-line); }
@@ -63,7 +64,7 @@
 .pf-card-link small { color: var(--pf-slate); font-size: 15px; line-height: 1.35; }
 .pf-card-link .nt-icon { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--pf-slate); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; }
 
-@media (max-width: 1180px), (max-width: 1400px) and (pointer: coarse) {
+@media screen and (max-width: 1180px), screen and (max-width: 1400px) and (pointer: coarse) {
   .pf-card-shell.pf-native > main { padding-inline: var(--nt-margin); }
   .pf-card { grid-template: 'intro' 'stack' 'links' / minmax(0, 1fr); max-width: 640px; gap: 32px; }
   .pf-shell .pf-card h1 { padding-top: 12px; font-size: clamp(42px, 11.5vw, 60px); }
@@ -81,7 +82,7 @@
 }
 
 /* iPad on its side has room for the layers beside the introduction. */
-@media (min-width: 1000px) and (max-width: 1180px), (min-width: 1000px) and (max-width: 1400px) and (pointer: coarse) {
+@media screen and (min-width: 1000px) and (max-width: 1180px), screen and (min-width: 1000px) and (max-width: 1400px) and (pointer: coarse) {
   .pf-card { grid-template: 'intro stack' auto 'links stack' 1fr / minmax(0, 1.1fr) minmax(0, .9fr); max-width: 1000px; gap: 32px 36px; margin: 0; }
   .pf-stack { margin-top: 18px; }
 }
