@@ -1,7 +1,7 @@
 {
-  "name": "Luis Angel Parada social sharing card",
+  "name": "Luis Parada social sharing card",
   "source": "design/social-preview/luis-angel-parada.svg",
-  "export": "public/assets/luis-angel-parada-social-v1.png",
+  "export": "public/assets/luis-parada-social-v2.png",
   "dimensions": { "width": 1200, "height": 630 },
   "format": "image/png",
   "usedByRoutes": ["/", "/leadership-profile", "/card"],

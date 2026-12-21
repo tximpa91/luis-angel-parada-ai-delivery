@@ -9,7 +9,7 @@
   --line-strong: #535149;
   --gold: #d2ad49;
   --gold-soft: #e2c16b;
-  --display: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  --display: Newsreader, "Iowan Old Style", Baskerville, "Times New Roman", serif;
   --page-x: clamp(24px, 4.5vw, 72px);
   --max-width: 1600px;
 }
@@ -172,7 +172,6 @@ main {
 .picker-heading,
 .loop-label,
 .loop-result,
-.loop-center,
 footer span,
 .phase-outcome span {
   font-size: 12px;
@@ -235,9 +234,19 @@ h1 {
 .hero-actions,
 .contact-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 34px;
+  gap: 16px 34px;
   margin-top: 36px;
+}
+
+.hero-actions > a {
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.hero-actions .button {
+  padding-inline: 24px;
 }
 
 .button,
@@ -300,18 +309,21 @@ h1 {
 }
 
 .loop-visual {
-  position: relative;
   width: min(100%, 760px);
-  aspect-ratio: 1.35;
   justify-self: end;
 }
 
-.loop-visual svg {
+/* Matches the SVG viewBox, so label percentages line up with the drawing. */
+.loop-stage {
+  position: relative;
+  aspect-ratio: 720 / 500;
+}
+
+.loop-stage svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
 }
 
 .loop-lines path {
@@ -330,45 +342,43 @@ h1 {
 }
 
 .loop-label,
-.loop-result,
-.loop-center {
-  position: absolute;
+.loop-result {
   color: #c9c5bb;
   line-height: 1.5;
-}
-
-.loop-label--strategy { left: 15%; top: 12%; }
-.loop-label--build { right: 12%; top: 12%; }
-.loop-label--measure { left: 15%; bottom: 9%; }
-.loop-label--deploy { right: 12%; bottom: 9%; }
-
-.loop-center {
-  left: 50%;
-  top: 50%;
-  width: 118px;
-  transform: translate(-50%, -50%);
   text-align: center;
 }
 
-.loop-center::after,
-.loop-result::after {
+.loop-label {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.loop-label--strategy { left: 22.5%; bottom: 80%; }
+.loop-label--build { left: 77.5%; bottom: 80%; }
+.loop-label--measure { left: 22.5%; top: 80%; }
+.loop-label--deploy { left: 77.5%; top: 80%; }
+
+.loop-label--inputs,
+.loop-label--outputs {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.loop-label--inputs { left: 28.5%; }
+.loop-label--outputs { left: 71.5%; }
+
+.loop-result {
+  margin: 28px 0 0;
+}
+
+.loop-result::before {
   display: block;
   width: 26px;
   height: 2px;
-  margin: 14px auto 0;
+  margin: 0 auto 16px;
   background: var(--gold);
   content: '';
-}
-
-.loop-result {
-  right: -4%;
-  top: 45%;
-  padding-left: 18px;
-  border-left: 1px solid var(--line-strong);
-}
-
-.loop-result::after {
-  margin-left: 0;
 }
 
 .hero-index {
@@ -1295,13 +1305,9 @@ footer nav {
   }
 
   .loop-label,
-  .loop-result,
-  .loop-center {
-    font-size: 8px;
-  }
-
   .loop-result {
-    right: -2%;
+    font-size: 10px;
+    letter-spacing: 0.1em;
   }
 
   .section {

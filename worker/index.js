@@ -60,10 +60,10 @@ export default {
 
     if (url.pathname === '/luis-angel-parada.vcf' && assetResponse.ok) {
       headers.set('Content-Type', 'text/vcard; charset=utf-8')
-      headers.set('Content-Disposition', 'attachment; filename="Luis-Angel-Parada.vcf"')
+      headers.set('Content-Disposition', 'attachment; filename="Luis-Parada.vcf"')
     }
 
-    if (/^\/assets\/index-[\w-]+\.(?:css|js)$/.test(url.pathname)) {
+    if (/^\/assets\/(?:index-[\w-]+\.(?:css|js)|[\w-]+\.woff2)$/.test(url.pathname)) {
       headers.set('Cache-Control', 'public, max-age=31536000, immutable')
     } else if (url.pathname.startsWith('/assets/')) {
       headers.set('Cache-Control', 'public, max-age=86400')
