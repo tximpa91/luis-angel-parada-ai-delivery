@@ -49,11 +49,11 @@ export const routeSeo = {
     dateModified: professionalProfile.dateModified,
   },
   '/card': {
-    title: 'Contact Luis Parada | Engineering & Applied AI',
+    title: 'Luis Parada | Platform Owner & Engineering Leader',
     description:
-      'Connect with Luis Parada, an engineering leader for complex platforms and applied AI. Save his contact details or explore his work.',
-    shareTitle: 'Connect with Luis Parada',
-    shareDescription: 'Engineering leadership for complex platforms and applied AI. Save my contact or explore my work.',
+      'Contact card for Luis Parada, platform owner and Global Head of Digital Engineering in Switzerland. Save his details or see the platform he owns.',
+    shareTitle: 'Luis Parada, platform owner and engineering leader',
+    shareDescription: 'I own the shared commerce platform behind three brand launches. Save my contact or explore my work.',
     image: '/assets/luis-parada-social-v2.png',
     imageAlt: 'Luis Parada social card: engineering leadership, complex platforms and AI transformation',
     imageWidth: 1200,

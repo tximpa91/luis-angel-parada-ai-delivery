@@ -1,244 +1,87 @@
-.pf-card-main {
-  min-height: 100svh;
-  padding: 126px var(--pf-gutter) 84px;
-}
+/* The contact card. Above 1180px it sits under the site header. On iPhone and iPad
+   native.css maps the --pf-* tokens and adds the bar, tabs and sidebar. */
+.pf-card-main { padding: 134px var(--pf-gutter) 96px; }
 
 .pf-card {
+  display: grid;
+  grid-template: 'intro stack' auto 'links stack' 1fr / minmax(0, 1.1fr) minmax(0, .9fr);
   max-width: var(--pf-max);
   margin: 0 auto;
+  gap: 44px clamp(48px, 7vw, 104px);
 }
 
-.pf-card-topline,
-.pf-card-links-heading {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
+.pf-card-intro { grid-area: intro; }
+.pf-card-links { grid-area: links; }
+.pf-stack { grid-area: stack; }
 
-.pf-card-topline {
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--pf-ink);
-  color: var(--pf-slate);
-}
-
-.pf-card-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(360px, .88fr);
-  min-height: 655px;
-  border-bottom: 1px solid var(--pf-line);
-}
-
-.pf-card-intro {
-  display: flex;
-  min-width: 0;
-  padding: clamp(52px, 6vw, 96px) clamp(34px, 5vw, 80px) 62px 0;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.pf-card-mark {
-  display: block;
-  width: 88px;
-  height: 88px;
-  margin-bottom: 28px;
-}
-
-.pf-card-intro .pf-eyebrow {
+.pf-shell .pf-card h1 {
+  max-width: none;
   margin: 0;
-}
-
-.pf-card-intro h1 {
-  margin: 30px 0 0;
   font-family: var(--pf-serif);
-  font-size: clamp(66px, 7.2vw, 128px);
+  font-size: clamp(44px, 6vw, 84px);
   font-weight: 400;
-  letter-spacing: -.065em;
-  line-height: .91;
-}
-
-.pf-card-intro h1 > span {
-  white-space: nowrap;
-}
-
-.pf-card-position {
-  max-width: 660px;
-  margin: 36px 0 0;
-  color: var(--pf-ink-soft);
-  font-size: clamp(22px, 2vw, 31px);
-  font-weight: 500;
-  letter-spacing: -.03em;
-  line-height: 1.27;
-}
-
-.pf-card-summary {
-  max-width: 570px;
-  margin: 22px 0 0;
-  color: var(--pf-slate);
-  font-size: 16px;
-  line-height: 1.6;
-}
-
-.pf-card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 36px;
-}
-
-.pf-card-actions .pf-button {
-  min-width: 215px;
-}
-
-.pf-card-download {
-  font-size: 25px;
-  font-weight: 400;
+  letter-spacing: -.045em;
   line-height: 1;
 }
 
-.pf-card-email {
-  border-color: var(--pf-ink);
-  color: var(--pf-ink);
-  transition: background-color 160ms ease, color 160ms ease;
-}
-
-.pf-card-email:hover,
-.pf-card-email:focus-visible {
-  background: var(--pf-ink);
-  color: var(--pf-on-ink);
-}
-
-.pf-card-hint {
-  margin: 18px 0 0;
-  color: var(--pf-slate);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.pf-card-links {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  padding: 38px clamp(26px, 3.5vw, 56px) 30px;
-  overflow: hidden;
-  background: var(--pf-panel);
-  color: white;
-  flex-direction: column;
-}
-
-.pf-card-links::before {
-  position: absolute;
-  top: -120px;
-  right: -150px;
-  width: 400px;
-  height: 400px;
-  border: 1px solid rgba(255, 255, 255, .12);
-  border-radius: 50%;
-  content: '';
-  pointer-events: none;
-}
-
-.pf-card-links::after {
-  position: absolute;
-  top: -75px;
-  right: -105px;
-  width: 310px;
-  height: 310px;
-  border: 1px solid rgba(255, 255, 255, .08);
-  border-radius: 50%;
-  content: '';
-  pointer-events: none;
-}
-
-.pf-card-links-heading {
-  position: relative;
-  z-index: 1;
-  margin-bottom: auto;
-  padding-bottom: 60px;
-  color: #a6b1c3;
-}
-
-.pf-card-link {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  min-height: 96px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  border-top: 1px solid #455063;
-  transition: color 160ms ease, padding-left 160ms ease;
-}
-
-.pf-card-link:hover,
-.pf-card-link:focus-visible {
-  padding-left: 10px;
-  color: #86aaff;
-}
-
-.pf-card-link span {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.pf-card-link small {
-  color: #9facbf;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-}
-
-.pf-card-link strong {
+.pf-card-position {
+  margin: 10px 0 0;
+  color: var(--pf-accent);
   font-family: var(--pf-serif);
-  font-size: clamp(23px, 2.1vw, 34px);
-  font-weight: 400;
+  font-size: clamp(30px, 3.6vw, 48px);
   letter-spacing: -.03em;
   line-height: 1.1;
+  text-wrap: balance;
 }
 
-.pf-card-links-note {
-  margin: 26px 0 0;
-  color: #9facbf;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .15em;
-  text-transform: uppercase;
+.pf-card-title { margin: 14px 0 0; font-size: 17px; font-weight: 600; line-height: 1.4; }
+.pf-card-summary { max-width: 48ch; margin: 8px 0 0; color: var(--pf-slate); font-size: 17px; line-height: 1.5; }
+
+.pf-card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; margin-top: 24px; gap: 10px; }
+.pf-shell .pf-card-actions .pf-button { min-width: 0; min-height: 50px; justify-content: center; padding: 0 16px; font-size: 16px; font-weight: 600; }
+.pf-shell .pf-card-actions .pf-button--primary { grid-column: 1 / -1; }
+.pf-shell .pf-card-actions .pf-card-secondary { border: 1px solid var(--pf-slate); background: transparent; color: var(--pf-ink); }
+.pf-shell .pf-card-actions .pf-card-secondary:hover { background: var(--pf-hover); }
+
+/* What I own, drawn as the layers it is built from. Only the platform is blue. */
+.pf-stack { display: flex; margin: 0; padding: 0; flex-direction: column; list-style: none; }
+.pf-stack-layer { display: flex; padding: 18px 20px; border: 1px solid var(--pf-slate); border-bottom: 0; flex: 1 1 auto; flex-direction: column; justify-content: center; }
+.pf-stack-layer strong { font-size: 18px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.pf-stack-layer span { margin-top: 2px; color: var(--pf-slate); font-size: 15px; line-height: 1.4; }
+.pf-stack-layer--markets { margin-inline: 16%; }
+.pf-stack-layer--brands { margin-inline: 8%; }
+.pf-stack-layer--platform { padding-block: 34px; border-color: var(--pf-blue); background: var(--pf-blue); color: white; flex-grow: 2; }
+.pf-stack-layer--platform strong { font-family: var(--pf-serif); font-size: clamp(28px, 2.6vw, 36px); font-weight: 400; letter-spacing: -.025em; line-height: 1.12; }
+.pf-stack-layer--platform span { margin-top: 6px; color: white; font-size: 16px; }
+.pf-stack-layer--team { border-top: 0; border-bottom: 1px solid var(--pf-slate); }
+
+.pf-card-links { border-top: 1px solid var(--pf-line); }
+.pf-card-link { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--pf-line); }
+.pf-card-link:hover strong { color: var(--pf-accent); }
+.pf-card-link span { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+.pf-card-link strong { font-size: 17px; font-weight: 600; line-height: 1.35; }
+.pf-card-link small { color: var(--pf-slate); font-size: 15px; line-height: 1.35; }
+.pf-card-link .nt-icon { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--pf-slate); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; }
+
+@media (max-width: 1180px), (max-width: 1400px) and (pointer: coarse) {
+  .pf-card-shell.pf-native > main { padding-inline: var(--nt-margin); }
+  .pf-card { grid-template: 'intro' 'stack' 'links' / minmax(0, 1fr); max-width: 640px; gap: 32px; }
+  .pf-shell .pf-card h1 { padding-top: 12px; font-size: clamp(42px, 11.5vw, 60px); }
+  .pf-card-actions { max-width: none; }
+  .pf-shell .pf-card-actions .pf-card-secondary { border: 0; background: var(--nt-group); color: var(--nt-tint); }
+  .pf-stack-layer { padding: 13px 16px; }
+  .pf-stack-layer--platform { padding-block: 24px; }
+  .pf-stack-layer--markets { border-radius: 14px 14px 0 0; }
+  .pf-stack-layer--team { border-radius: 0 0 14px 14px; }
+  .pf-card-links { overflow: hidden; border: 0; border-radius: 14px; background: var(--nt-group); }
+  .pf-card-link { position: relative; padding: 11px 14px 11px 16px; border: 0; }
+  .pf-card-link + .pf-card-link::before { position: absolute; inset: 0 0 auto 16px; height: 1px; background: var(--nt-separator); content: ''; }
+  .pf-card-link:active { background: var(--nt-press); }
+  .pf-native .pf-card-link:focus-visible { outline-offset: -3px; }
 }
 
-@media (max-width: 1040px) {
-  .pf-card-layout { grid-template-columns: minmax(0, 1fr) minmax(330px, .85fr); }
-  .pf-card-intro h1 { font-size: clamp(64px, 7.2vw, 86px); }
-  .pf-card-actions .pf-button { min-width: 190px; }
-}
-
-@media (max-width: 760px) {
-  .pf-card-main { padding-top: 112px; padding-bottom: 48px; }
-  .pf-card-mark { width: 70px; height: 70px; margin-bottom: 22px; }
-  .pf-card-topline { font-size: 10px; }
-  .pf-card-layout { display: block; }
-  .pf-card-intro { padding: 52px 0 58px; }
-  .pf-card-intro h1 { margin-top: 24px; font-size: clamp(62px, 12.8vw, 96px); }
-  .pf-card-position { margin-top: 30px; font-size: clamp(22px, 5.4vw, 29px); }
-  .pf-card-summary { font-size: 15px; }
-  .pf-card-actions { width: 100%; }
-  .pf-card-actions .pf-button { width: 100%; }
-  .pf-card-links { margin: 0 calc(var(--pf-gutter) * -1); padding: 36px var(--pf-gutter); }
-  .pf-card-links-heading { padding-bottom: 62px; }
-  .pf-card-link { min-height: 91px; }
-  .pf-card-link strong { font-size: 28px; }
-}
-
-@media (max-width: 380px) {
-  .pf-card-intro h1 { font-size: 59px; }
-  .pf-card-topline span:last-child { text-align: right; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pf-card-link { transition: none; }
+/* iPad on its side has room for the layers beside the introduction. */
+@media (min-width: 1000px) and (max-width: 1180px), (min-width: 1000px) and (max-width: 1400px) and (pointer: coarse) {
+  .pf-card { grid-template: 'intro stack' auto 'links stack' 1fr / minmax(0, 1.1fr) minmax(0, .9fr); max-width: 1000px; gap: 32px 36px; margin: 0; }
+  .pf-stack { margin-top: 18px; }
 }
