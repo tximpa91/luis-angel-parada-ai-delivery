@@ -9,7 +9,9 @@
     />
     <meta name="author" content="Luis Parada" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#f6f6f2" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f6f2" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090d14" />
     <link rel="icon" type="image/svg+xml" href="/assets/lap-brand-mark.svg" />
     <link rel="apple-touch-icon" href="/assets/app-icon-180.png" />
     <link rel="manifest" href="/manifest.json" />
@@ -39,7 +41,7 @@
     <meta name="twitter:image:alt" content="Luis Parada social card: engineering leadership, complex platforms and AI transformation" />
     <title>Luis Parada | Head of Engineering &amp; AI | Switzerland</title>
   </head>
-  <body>
+  <body class="portfolio-mode">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

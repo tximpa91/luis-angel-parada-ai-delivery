@@ -84,25 +84,6 @@ function useTitleVisible() {
   return visible
 }
 
-// Match Safari's toolbar and the Home Screen app to the page background.
-function useThemeColor() {
-  useEffect(() => {
-    const meta = document.querySelector('meta[name="theme-color"]')
-    if (!meta) return undefined
-    const original = meta.content
-    const queries = [NATIVE_QUERY, '(prefers-color-scheme: dark)'].map((query) => window.matchMedia(query))
-    const update = () => {
-      meta.content = getComputedStyle(document.documentElement).getPropertyValue('--nt-ground').trim() || original
-    }
-    update()
-    queries.forEach((query) => query.addEventListener('change', update))
-    return () => {
-      queries.forEach((query) => query.removeEventListener('change', update))
-      meta.content = original
-    }
-  }, [])
-}
-
 function ContactSheet({ sheetRef, email, linkedin, Link }) {
   const drag = useRef(null)
   const close = () => sheetRef.current?.close()
@@ -142,7 +123,8 @@ function ContactSheet({ sheetRef, email, linkedin, Link }) {
           onPointerUp={onPointerEnd}
           onPointerCancel={onPointerEnd}
         >
-          <h2 id="contact-sheet-title">Contact</h2>
+          {/* Focusable, so the dialog starts here and Safari draws no ring on Done. */}
+          <h2 id="contact-sheet-title" tabIndex={-1}>Contact</h2>
           <button type="button" onClick={close}>Done</button>
         </div>
         <p>I’m open to permanent leadership roles and contracts in Switzerland and remote across Europe.</p>
@@ -162,7 +144,6 @@ export default function NativeShell({ study, path, email, linkedin, Link }) {
   const section = useCurrentSection(!study)
   const titleVisible = useTitleVisible()
   const sheetRef = useRef(null)
-  useThemeColor()
   const current = study ? 'work' : section
   const title = study ? study.breadcrumbLabel : SECTIONS.find(({ id }) => id === current).label
   const barTitle = !study && current === 'top' ? 'Luis Parada' : title

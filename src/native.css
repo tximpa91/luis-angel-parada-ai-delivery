@@ -24,7 +24,7 @@
     scroll-padding-top: calc(var(--nt-bar-height) + 16px);
   }
 
-  @media (prefers-color-scheme: dark) {
+  @media screen and (prefers-color-scheme: dark) {
     :root:has(.pf-native) {
       --nt-ground: #090d14;
       --nt-group: #161d29;
@@ -36,7 +36,8 @@
       --nt-chrome: rgb(13 18 27 / 0.92);
       --nt-art: #dfe5ee;
     }
-    body.portfolio-mode:has(.pf-native) { color-scheme: dark; }
+    /* Lift the sheet off the page, since the dimmed page is nearly the same colour. */
+    .nt-sheet { --nt-ground: #141b27; --nt-group: #202a3a; --nt-separator: #344055; --nt-press: #2b374a; }
   }
 
   body.portfolio-mode:has(.pf-native) {
@@ -179,7 +180,7 @@
   .nt-sheet-body { padding: 0 var(--nt-margin) calc(28px + env(safe-area-inset-bottom)); }
   .nt-sheet-bar { position: relative; display: flex; align-items: center; justify-content: space-between; margin: 0 calc(var(--nt-margin) * -1); padding: 22px var(--nt-margin) 6px; touch-action: none; }
   .nt-sheet-bar::before { position: absolute; top: 7px; left: 50%; width: 36px; height: 5px; margin-left: -18px; border-radius: 3px; background: var(--nt-secondary); opacity: .45; content: ''; }
-  .nt-sheet h2 { margin: 0; font-family: var(--pf-serif); font-size: 32px; font-weight: 500; letter-spacing: -.025em; }
+  .nt-sheet h2 { margin: 0; font-family: var(--pf-serif); font-size: 32px; font-weight: 500; letter-spacing: -.025em; outline: none; }
   .nt-sheet-bar button { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--nt-tint); font: 600 17px var(--nt-ui); }
   .nt-sheet-body > p { margin: 0 0 20px; color: var(--nt-secondary); font-size: 17px; line-height: 1.4; }
 

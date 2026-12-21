@@ -46,6 +46,12 @@ function createHtml(pathname) {
     `<div id="root">${appMarkup}</div>`,
   )
 
+  // Match the theme class App.jsx sets, so the first paint has the right background.
+  if (pathname === '/ai-delivery') {
+    html = html.replace('<body class="portfolio-mode">', '<body class="ai-mode">')
+    html = html.replace(/(<meta name="theme-color"[^>]*content=")[^"]*/g, '$1#080808')
+  }
+
   if (resourceHints.length) {
     html = html.replace('</head>', `    ${resourceHints.join('\n    ')}\n  </head>`)
   }

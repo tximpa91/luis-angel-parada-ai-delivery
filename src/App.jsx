@@ -119,6 +119,20 @@ function usePortfolioEffects(pathname) {
   }, [pathname])
 }
 
+// Match the browser toolbar and the Home Screen app to the page background.
+function useThemeColor(pathname) {
+  useEffect(() => {
+    const queries = [NATIVE_QUERY, '(prefers-color-scheme: dark)'].map((query) => window.matchMedia(query))
+    const update = () => {
+      const { backgroundColor } = getComputedStyle(document.body)
+      document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.content = backgroundColor })
+    }
+    update()
+    queries.forEach((query) => query.addEventListener('change', update))
+    return () => queries.forEach((query) => query.removeEventListener('change', update))
+  }, [pathname])
+}
+
 function PortfolioHeader({ compact = false }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -685,6 +699,7 @@ function NotFound() {
 function App({ initialPathname }) {
   const [pathname] = usePathname(initialPathname)
   usePortfolioEffects(pathname)
+  useThemeColor(pathname)
 
   useEffect(() => {
     const seo = getSeoForPath(pathname)
