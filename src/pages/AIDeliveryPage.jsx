@@ -130,8 +130,8 @@ function Header() {
 
   return (
     <header className={scrolled ? 'site-header site-header--scrolled' : 'site-header'}>
-      <a className="wordmark" href="/" aria-label="Luis Angel Parada, portfolio home">
-        Luis Angel Parada
+      <a className="wordmark" href="/" aria-label="Luis Parada, portfolio home">
+        Luis Parada
       </a>
       <nav className={open ? 'site-nav site-nav--open' : 'site-nav'} aria-label="Primary navigation">
         <a href="/ai-delivery#transformation" onClick={() => setOpen(false)}>Transformation</a>
@@ -160,32 +160,35 @@ function Header() {
 function DeliveryLoop() {
   return (
     <div className="loop-visual" aria-label="Strategy, build, deploy, and measure form one governed delivery loop">
-      <svg viewBox="0 0 720 460" role="img" aria-hidden="true">
-        <g className="loop-lines">
-          <path d="M346 223c-56-84-108-132-170-132-74 0-126 58-126 132s52 132 126 132c62 0 114-48 170-132Z" />
-          <path d="M374 223c56-84 108-132 170-132 74 0 126 58 126 132s-52 132-126 132c-62 0-114-48-170-132Z" />
-          <path className="loop-line--inner" d="M342 223c-46-62-88-94-138-94-54 0-92 40-92 94s38 94 92 94c50 0 92-32 138-94Z" />
-          <path className="loop-line--inner" d="M378 223c46-62 88-94 138-94 54 0 92 40 92 94s-38 94-92 94c-50 0-92-32-138-94Z" />
-        </g>
-        <g className="loop-nodes">
-          <circle cx="162" cy="92" r="7" />
-          <circle cx="558" cy="92" r="7" />
-          <circle cx="162" cy="354" r="7" />
-          <circle cx="558" cy="354" r="7" />
-        </g>
-        <g className="loop-arrows">
-          <path d="M199 94l14 1-8 11Z" />
-          <path d="M521 94l-14 1 8 11Z" />
-          <path d="M199 352l14-1-8-11Z" />
-          <path d="M521 352l-14-1 8-11Z" />
-        </g>
-      </svg>
-      <span className="loop-label loop-label--strategy">Strategy<br />to use cases</span>
-      <span className="loop-label loop-label--build">Build<br />with guardrails</span>
-      <span className="loop-label loop-label--measure">Measure<br />and improve</span>
-      <span className="loop-label loop-label--deploy">Deploy<br />and enable</span>
-      <span className="loop-center">People<br />Process<br />AI<br />Outcomes</span>
-      <span className="loop-result">Sustainable<br />AI impact<br />at scale</span>
+      <div className="loop-stage">
+        <svg viewBox="0 -27 720 500" aria-hidden="true">
+          <g className="loop-lines">
+            <path d="M360 223c-60-84-122-132-184-132-74 0-126 58-126 132s52 132 126 132c62 0 124-48 184-132Z" />
+            <path d="M360 223c60-84 122-132 184-132 74 0 126 58 126 132s-52 132-126 132c-62 0-124-48-184-132Z" />
+            <path className="loop-line--inner" d="M342 223c-46-62-88-94-138-94-54 0-92 40-92 94s38 94 92 94c50 0 92-32 138-94Z" />
+            <path className="loop-line--inner" d="M378 223c46-62 88-94 138-94 54 0 92 40 92 94s-38 94-92 94c-50 0-92-32-138-94Z" />
+          </g>
+          <g className="loop-nodes">
+            <circle cx="162" cy="92" r="7" />
+            <circle cx="558" cy="92" r="7" />
+            <circle cx="162" cy="354" r="7" />
+            <circle cx="558" cy="354" r="7" />
+          </g>
+          <g className="loop-arrows">
+            <path d="M199 94l14 1-8 11Z" />
+            <path d="M521 94l-14 1 8 11Z" />
+            <path d="M199 352l14-1-8-11Z" />
+            <path d="M521 352l-14-1 8-11Z" />
+          </g>
+        </svg>
+        <span className="loop-label loop-label--strategy">Strategy<br />to use cases</span>
+        <span className="loop-label loop-label--build">Build<br />with guardrails</span>
+        <span className="loop-label loop-label--measure">Measure<br />and improve</span>
+        <span className="loop-label loop-label--deploy">Deploy<br />and enable</span>
+        <span className="loop-label loop-label--inputs">People<br />Process</span>
+        <span className="loop-label loop-label--outputs">AI<br />Outcomes</span>
+      </div>
+      <p className="loop-result">Sustainable AI impact at scale</p>
     </div>
   )
 }
@@ -205,7 +208,7 @@ function Hero() {
           I help engineering organisations turn AI adoption into a dependable way of delivering software. I bring the leadership to change team practices, the technical depth to connect agents with complex platforms, and experience taking a governed AI-DLC workflow through to production releases with human approval.
         </p>
         <div className="article-meta" aria-label="Article details">
-          <span>By Luis Angel Parada</span>
+          <span>By Luis Parada</span>
           <span>Engineering leadership & transformation</span>
           <time dateTime={professionalProfile.reviewedOn}>Reviewed {professionalProfile.reviewedLabel}</time>
         </div>
@@ -454,7 +457,7 @@ function ProofPack() {
 function ContactSection() {
   const [selected, setSelected] = useState(challenges[0])
   const [status, setStatus] = useState('')
-  const outreachText = `I would like to speak with Luis Angel Parada about a leadership role or contract focused on ${selected.toLowerCase()}.`
+  const outreachText = `I would like to speak with Luis Parada about a leadership role or contract focused on ${selected.toLowerCase()}.`
 
   const startConversation = async () => {
     if (CONTACT_EMAIL) {
@@ -521,7 +524,7 @@ function Footer() {
   return (
     <footer>
       <div>
-        <p>Luis Angel Parada | Engineering & Applied AI Leader</p>
+        <p>Luis Parada | Engineering & Applied AI Leader</p>
         <span>Human-led. Evidence-driven.</span>
       </div>
       <nav aria-label="Footer navigation">

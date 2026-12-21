@@ -1,6 +1,6 @@
-# Luis Angel Parada: Engineering portfolio
+# Luis Parada: Engineering portfolio
 
-Personal portfolio for Luis Angel Parada: engineering leadership, global commerce platforms,
+Personal portfolio for Luis Parada: engineering leadership, global commerce platforms,
 applied AI, cloud architecture, and governed software delivery.
 
 The portfolio homepage is supported by three project stories:
@@ -91,7 +91,7 @@ Set the public contact address at image build time:
 VITE_CONTACT_EMAIL=luis@example.com docker compose up --build app
 ```
 
-The public portfolio contact uses Luis Angel Parada's personal contact address by default. The
+The public portfolio contact uses Luis Parada's personal contact address by default. The
 build argument can replace it for another environment.
 
 ## Optional Cloudflare Workers Static Assets

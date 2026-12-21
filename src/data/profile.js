@@ -1,13 +1,13 @@
 export const professionalProfile = {
   introduction:
-    'I’m Luis Angel Parada, Global Head of Digital Engineering, based in Switzerland. I lead a 26-person organisation across six countries and chose the shared platform architecture behind three brand launches with the same engineering team. My work connects engineering leadership, distributed systems and AI engineering transformation.',
+    'I’m Luis Parada, Global Head of Digital Engineering, based in Switzerland. I lead a 26-person organisation across six countries and chose the shared platform architecture behind three brand launches with the same engineering team. My work connects engineering leadership, distributed systems and AI engineering transformation.',
   description:
-    'Luis Angel Parada is an engineering leader based in Switzerland, specialising in distributed platforms and AI engineering transformation. As Global Head of Digital Engineering, he leads 26 people across six countries and owns the shared platform behind three brand launches with the same engineering team.',
+    'Luis Parada is an engineering leader based in Switzerland, specialising in distributed platforms and AI engineering transformation. As Global Head of Digital Engineering, he leads 26 people across six countries and owns the shared platform behind three brand launches with the same engineering team.',
   region:
     'Based in Switzerland, open to leadership roles and contract engagements in Switzerland and remote teams across Europe.',
   reviewedOn: '2026-10-18',
   reviewedLabel: '18 October 2026',
-  dateModified: '2026-10-18T17:25:31Z',
+  dateModified: '2026-12-21T19:32:49Z',
 }
 
 export const engagementOptions = [

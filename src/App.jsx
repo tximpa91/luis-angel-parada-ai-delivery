@@ -114,7 +114,7 @@ function PortfolioHeader({ compact = false }) {
     <header className={`pf-header ${scrolled ? 'pf-header--scrolled' : ''} ${compact ? 'pf-header--compact' : ''}`}>
       <RouteLink className="pf-wordmark" to="/" onNavigate={() => setOpen(false)}>
         <img src="/assets/lap-brand-mark.svg" alt="" width="40" height="40" aria-hidden="true" />
-        <span>Luis Angel Parada</span>
+        <span>Luis Parada</span>
       </RouteLink>
       <nav className={open ? 'pf-nav pf-nav--open' : 'pf-nav'} aria-label="Portfolio navigation">
         {navItems.map(([label, href]) => (
@@ -339,7 +339,7 @@ function CaseStudyPage({ study }) {
             <p>{study.intro}</p>
           </div>
           <div className="pf-article-meta" aria-label="Article details" data-reveal>
-            <p><span>Author</span><strong>Luis Angel Parada</strong></p>
+            <p><span>Author</span><strong>Luis Parada</strong></p>
             <p><span>Status</span><strong>{study.status}</strong></p>
             <p><span>Last reviewed</span><strong><time dateTime={professionalProfile.reviewedOn}>{professionalProfile.reviewedLabel}</time></strong></p>
           </div>
@@ -588,13 +588,13 @@ function ContactCardPage() {
             <div className="pf-card-intro">
               <img className="pf-card-mark" src="/assets/lap-brand-mark.svg" alt="" width="128" height="128" aria-hidden="true" />
               <p className="pf-eyebrow">Good to meet you</p>
-              <h1 id="card-name">Luis Angel<br /><span>Parada</span></h1>
+              <h1 id="card-name">Luis<br /><span>Parada</span></h1>
               <p className="pf-card-position">Engineering leadership for complex platforms and applied AI.</p>
               <p className="pf-card-summary">
                 I lead engineering organisations, own distributed systems and help teams turn AI ambition into dependable delivery.
               </p>
               <div className="pf-card-actions">
-                <a className="pf-button pf-button--primary" href="/luis-angel-parada.vcf" download="Luis-Angel-Parada.vcf">
+                <a className="pf-button pf-button--primary" href="/luis-angel-parada.vcf" download="Luis-Parada.vcf">
                   Save my contact <span className="pf-card-download" aria-hidden="true">↓</span>
                 </a>
                 <a className="pf-button pf-card-email" href={`mailto:${EMAIL}?subject=Great%20to%20meet%20you`}>
@@ -603,7 +603,7 @@ function ContactCardPage() {
               </div>
               <p className="pf-card-hint">Keep this page handy, or save my details to your contacts.</p>
             </div>
-            <nav className="pf-card-links" aria-label="Explore Luis Angel Parada's work and profile">
+            <nav className="pf-card-links" aria-label="Explore Luis Parada's work and profile">
               <div className="pf-card-links-heading"><span>Explore</span><span>01 to 04</span></div>
               <RouteLink to="/" className="pf-card-link"><span><small>01 / Overview</small><strong>Portfolio</strong></span><Arrow diagonal /></RouteLink>
               <RouteLink to="/leadership-profile" className="pf-card-link"><span><small>02 / Leadership</small><strong>Engineering leadership</strong></span><Arrow diagonal /></RouteLink>
@@ -622,7 +622,7 @@ function ContactCardPage() {
 function PortfolioFooter() {
   return (
     <footer className="pf-footer">
-      <div><strong>Luis Angel Parada</strong><span>Switzerland</span></div>
+      <div><strong>Luis Parada</strong><span>Switzerland</span></div>
       <p>Human-led. Evidence-driven.</p>
       <a className="pf-back-top" href="#top">Back to top ↑</a>
     </footer>

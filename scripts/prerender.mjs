@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { getSeoForPath, getStructuredData, indexableRoutes } from '../src/seo.js'
@@ -8,6 +8,10 @@ const rootDirectory = resolve(import.meta.dirname, '..')
 const outputDirectory = resolve(rootDirectory, 'dist')
 const template = await readFile(resolve(outputDirectory, 'index.html'), 'utf8')
 const serverBundle = await import(pathToFileURL(resolve(rootDirectory, 'dist-ssr/entry-server.js')))
+const fontPreloads = (await readdir(resolve(outputDirectory, 'assets')))
+  .filter((file) => file.endsWith('.woff2'))
+  .map((file) => `    <link rel="preload" as="font" type="font/woff2" href="/assets/${file}" crossorigin />\n`)
+  .join('')
 const isoDateTimeWithZone = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/
 
 function escapeAttribute(value) {
@@ -45,6 +49,8 @@ function createHtml(pathname) {
   if (resourceHints.length) {
     html = html.replace('</head>', `    ${resourceHints.join('\n    ')}\n  </head>`)
   }
+
+  html = html.replace('</head>', `${fontPreloads}  </head>`)
 
   if (pathname === '/') {
     html = html.replace(

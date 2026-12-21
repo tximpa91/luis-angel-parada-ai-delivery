@@ -8,7 +8,7 @@
   --pf-line-dark: #2a3342;
   --pf-blue: #1358ff;
   --pf-blue-dark: #0b3ec7;
-  --pf-serif: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  --pf-serif: Newsreader, "Iowan Old Style", Baskerville, "Times New Roman", serif;
   --pf-sans: Inter, "Helvetica Neue", Arial, sans-serif;
   --pf-gutter: clamp(24px, 5vw, 80px);
   --pf-max: 1600px;

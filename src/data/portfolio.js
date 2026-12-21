@@ -216,7 +216,7 @@ export const caseStudies = {
     breadcrumbLabel: 'AI Product Discovery Architecture',
     status: 'Conceptual reference architecture, not deployed',
     editorialBasis:
-      'Original conceptual reference architecture by Luis Angel Parada. Technical choices are explained against public product documentation; the architecture has not been commissioned or deployed for an employer or client.',
+      'Original conceptual reference architecture by Luis Parada. Technical choices are explained against public product documentation; the architecture has not been commissioned or deployed for an employer or client.',
     title: 'A technical blueprint for governed AI product discovery.',
     intro:
       'A personal, employer-neutral conceptual architecture for combining conversational guidance with trustworthy product context. It has not been commissioned or deployed for any employer or client.',

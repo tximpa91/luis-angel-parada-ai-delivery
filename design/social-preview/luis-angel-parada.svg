@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <title>Luis Angel Parada social sharing card</title>
+  <title>Luis Parada social sharing card</title>
   <rect width="1200" height="630" fill="#090d14" />
   <rect x="235" width="730" height="630" fill="#f6f6f2" />
 
@@ -32,7 +32,7 @@
   </g>
   <text x="394" y="92" fill="#202b3d" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="2.3">ENGINEERING LEADERSHIP / APPLIED AI</text>
 
-  <text x="303" y="247" fill="#090d14" font-family="Georgia, 'Times New Roman', serif" font-size="92" letter-spacing="-5">Luis Angel</text>
+  <text x="303" y="243" fill="#090d14" font-family="Georgia, 'Times New Roman', serif" font-size="106" letter-spacing="-6">Luis</text>
   <text x="303" y="349" fill="#090d14" font-family="Georgia, 'Times New Roman', serif" font-size="106" letter-spacing="-6">Parada<tspan fill="#1358ff">.</tspan></text>
 
   <rect x="306" y="402" width="82" height="5" fill="#1358ff" />
