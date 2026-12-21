@@ -1,11 +1,11 @@
 # Luis Parada
 
-> Engineering leader and hands-on builder based in Switzerland: engineering organisations, distributed commerce platforms, applied AI and governed software delivery.
+> Platform owner, engineering leader and hands-on builder based in Switzerland: distributed commerce platforms, engineering organisations, applied AI and governed software delivery.
 
 ## Portfolio
 
 - [Portfolio home](https://luisangelparada.com/): leadership scope, selected work, career and contact
-- [Leadership profile](https://luisangelparada.com/leadership-profile): engineering leadership and AI transformation experience
+- [Leadership profile](https://luisangelparada.com/leadership-profile): platform ownership, engineering leadership and AI transformation experience
 - [AI Engineering Transformation](https://luisangelparada.com/ai-delivery): MCP context, specialist agents and governed AI-DLC delivery
 - [Global Commerce Platform](https://luisangelparada.com/work/commerce-platform): three-brand distributed platform case study
 - [AI Product Discovery Architecture](https://luisangelparada.com/work/applied-ai-product-discovery): independent, non-deployed reference architecture

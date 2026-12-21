@@ -25,19 +25,6 @@ export const leadershipScope = [
 
 export const projects = [
   {
-    index: '01',
-    title: 'AI Engineering Transformation',
-    description: 'I bring operating L3 AI-DLC experience through to production releases with human approval, connecting team practices, reusable skills, MCP context and specialist agents.',
-    meta: 'AI-DLC · specialist agents · production releases with human approval',
-    link: '/ai-delivery',
-    cta: 'Explore the transformation I can lead',
-    image: '/assets/ai-delivery-system.webp',
-    imageWidth: 1536,
-    imageHeight: 1024,
-    tone: 'dark',
-  },
-  {
-    index: '02',
     title: 'Global Commerce Platform',
     description:
       'Three brands launched with the same engineering team. My architecture decision brought shared frontend and backend capabilities together with distributed integrations and clear brand boundaries.',
@@ -50,7 +37,17 @@ export const projects = [
     tone: 'light',
   },
   {
-    index: '03',
+    title: 'AI Engineering Transformation',
+    description: 'I run AI-DLC, a delivery workflow in which specialist agents develop and test, and people approve production releases. It connects team practices, reusable skills and shared context.',
+    meta: 'AI-DLC · specialist agents · production releases with human approval',
+    link: '/ai-delivery',
+    cta: 'Explore the transformation I can lead',
+    image: '/assets/ai-delivery-system.webp',
+    imageWidth: 1536,
+    imageHeight: 1024,
+    tone: 'dark',
+  },
+  {
     title: 'AI Product Discovery Architecture',
     description:
       'An independent, non-deployed reference architecture for grounded product discovery and governed AI assistance.',
@@ -63,7 +60,6 @@ export const projects = [
     tone: 'light',
   },
   {
-    index: '04',
     title: 'Career Finder: AI Job Search',
     description:
       'A live, invite-only job board I built and run: it searches public employer boards for each profile twice a day, uses Claude for fit estimates and deep research, and keeps a private shortlist.',
@@ -113,17 +109,14 @@ export const career = [
 
 export const practices = [
   {
-    index: '01',
     title: 'Engineering leadership',
     detail: 'Build and scale high-performing engineering teams with ownership, clarity and long-term impact.',
   },
   {
-    index: '02',
     title: 'AI & delivery',
     detail: 'Turn emerging technology into working systems through disciplined delivery, experimentation and real-world use.',
   },
   {
-    index: '03',
     title: 'Platform architecture',
     detail: 'Own complex distributed platforms across frontend and backend boundaries, queues, workers, data projections and operational recovery.',
   },
@@ -150,7 +143,7 @@ export const spectrum = [
 
 export const caseStudies = {
   '/work/commerce-platform': {
-    number: '02 / Global commerce',
+    number: 'Global commerce',
     breadcrumbLabel: 'Global Commerce Platform',
     status: 'Engineering leadership case study',
     editorialBasis:
@@ -212,7 +205,7 @@ export const caseStudies = {
     ownership: 'Multibrand architecture · distributed systems · technology roadmap · delivery governance · operational ownership',
   },
   '/work/applied-ai-product-discovery': {
-    number: '03 / Independent AI reference architecture',
+    number: 'Independent AI reference architecture',
     breadcrumbLabel: 'AI Product Discovery Architecture',
     status: 'Conceptual reference architecture, not deployed',
     editorialBasis:

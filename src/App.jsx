@@ -97,28 +97,6 @@ function usePortfolioEffects(pathname) {
     document.body.classList.toggle('portfolio-mode', pathname !== '/ai-delivery')
     return () => document.body.classList.remove('ai-mode', 'portfolio-mode')
   }, [pathname])
-
-  useEffect(() => {
-    if (pathname === '/ai-delivery') return undefined
-    const elements = document.querySelectorAll('[data-reveal]')
-    if (!('IntersectionObserver' in window)) {
-      elements.forEach((element) => element.classList.add('is-visible'))
-      return undefined
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible')
-            observer.unobserve(entry.target)
-          }
-        })
-      },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
-    )
-    elements.forEach((element) => observer.observe(element))
-    return () => observer.disconnect()
-  }, [pathname])
 }
 
 // Match the browser toolbar and the Home Screen app to the page background.
@@ -192,7 +170,7 @@ function PortfolioHome() {
   const native = useNativeLayout()
   const leadership = (
     <section className="pf-leadership" aria-labelledby="leadership-scope-title">
-      <div className="pf-leadership-heading" data-reveal>
+      <div className="pf-leadership-heading">
         <div>
           <p className="pf-eyebrow">Leadership scope</p>
           <h2 id="leadership-scope-title">Manager of managers.<br />Operator of systems.</h2>
@@ -203,8 +181,8 @@ function PortfolioHome() {
         </div>
       </div>
       <div className="pf-leadership-grid">
-        {leadershipScope.map((item, index) => (
-          <article data-reveal style={{ '--delay': `${index * 60}ms` }} key={item.label}>
+        {leadershipScope.map((item) => (
+          <article key={item.label}>
             <strong>{item.value}</strong>
             <span>{item.label}</span>
             <p>{item.detail}</p>
@@ -223,8 +201,8 @@ function PortfolioHome() {
       <main>
         <section className="pf-hero" id="top">
           <div className="pf-hero-copy">
-            <p className="pf-kicker">Head / Director of Engineering · Applied AI Leadership</p>
-            <h1>I lead engineering organisations and turn applied AI into working systems.</h1>
+            <p className="pf-kicker">Platform owner and engineering leader</p>
+            <h1>I own platforms, lead engineering teams and turn applied AI into working systems.</h1>
             <p className="pf-lede">
               {professionalProfile.introduction}
             </p>
@@ -250,26 +228,22 @@ function PortfolioHome() {
               />
             </picture>
           </div>
-          <div className="pf-hero-note" aria-hidden="true">
-            <span>Systems</span><span>Teams</span><span>Outcomes</span>
-          </div>
         </section>
 
         {native ? null : leadership}
 
         <section className="pf-section pf-work" id="work">
-          <div className="pf-section-heading" data-reveal>
+          <div className="pf-section-heading">
             <div>
-              <p className="pf-eyebrow">01 / Selected work</p>
+              <p className="pf-eyebrow">Selected work</p>
               <h2>Systems that make<br />ambition operational.</h2>
             </div>
-            <p>Explore the experience and technical thinking I bring to your organisation: AI engineering transformation, ownership of a three-brand distributed platform, an independent AI product-discovery reference architecture, and Career Finder, a live AI job-search product I built and run.</p>
+            <p>Explore the experience and technical thinking I bring to your organisation: ownership of a three-brand distributed platform, AI engineering transformation, an independent AI product-discovery reference architecture, and Career Finder, a live AI job-search product I built and run.</p>
           </div>
           <div className="pf-projects">
-            {projects.map((project, index) => (
-              <article className={`pf-project pf-project--${project.tone}`} data-reveal key={project.title}>
+            {projects.map((project) => (
+              <article className={`pf-project pf-project--${project.tone}`} key={project.title}>
                 <div className="pf-project-copy">
-                  <span className="pf-project-index">{project.index}</span>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
                   <small>{project.meta}</small>
@@ -296,15 +270,15 @@ function PortfolioHome() {
         {native ? leadership : null}
 
         <section className="pf-section pf-career" id="career">
-          <div className="pf-career-intro" data-reveal>
-            <p className="pf-eyebrow">02 / Career</p>
+          <div className="pf-career-intro">
+            <p className="pf-eyebrow">Career</p>
             <h2>A decade building software, platforms and teams.</h2>
             <p>From hands-on product engineering to global digital leadership.</p>
             <RouteLink className="pf-text-link" to="/leadership-profile">Open leadership profile <Arrow /></RouteLink>
           </div>
           {native ? <CareerList /> : <ol className="pf-timeline">
-            {career.map((entry, index) => (
-              <li data-reveal style={{ '--delay': `${index * 40}ms` }} key={`${entry.date}-${entry.role}`}>
+            {career.map((entry) => (
+              <li key={`${entry.date}-${entry.role}`}>
                 <span className="pf-date">{entry.date}</span>
                 <span className="pf-timeline-dot" aria-hidden="true" />
                 <div className="pf-role">
@@ -318,15 +292,14 @@ function PortfolioHome() {
         </section>
 
         <section className="pf-practice" id="practice">
-          <div className="pf-practice-heading" data-reveal>
-            <p className="pf-eyebrow">03 / Practice</p>
+          <div className="pf-practice-heading">
+            <p className="pf-eyebrow">Practice</p>
             <h2>Leadership that stays close to the system.</h2>
             <p>I lead through clear operating models, technical depth and evidence to connect people, architecture and outcomes.</p>
           </div>
           <div className="pf-practice-grid">
-            {practices.map((item, index) => (
-              <article data-reveal style={{ '--delay': `${index * 70}ms` }} key={item.title}>
-                <span>{item.index}</span>
+            {practices.map((item) => (
+              <article key={item.title}>
                 <h3>{item.title}</h3>
                 <p>{item.detail}</p>
               </article>
@@ -335,24 +308,24 @@ function PortfolioHome() {
         </section>
 
         <section className="pf-section pf-about" id="about">
-          <div className="pf-about-lead" data-reveal>
-            <p className="pf-eyebrow">04 / About</p>
+          <div className="pf-about-lead">
+            <p className="pf-eyebrow">About</p>
             <h2>Technology is the medium. Better systems are the work.</h2>
           </div>
-          <div className="pf-about-copy" data-reveal>
-            <p>I am an engineering leader and hands-on builder based in Switzerland. My work connects product ambition, platform architecture, delivery discipline and applied AI so teams can move faster without losing control.</p>
+          <div className="pf-about-copy">
+            <p>I am a platform owner, engineering leader and hands-on builder based in Switzerland. My work connects product ambition, platform architecture, delivery discipline and applied AI so teams can move faster without losing control.</p>
             <dl>
               <div><dt>Current role</dt><dd>Global Head of Digital Engineering</dd></div>
               <div><dt>Education</dt><dd>B.Sc. Software Engineering</dd></div>
-              <div><dt>Languages</dt><dd>Spanish · Native<br />English · C1</dd></div>
-              <div><dt>Location</dt><dd>Switzerland · Permit B</dd></div>
+              <div><dt>Languages</dt><dd>Spanish, native<br />English, C1</dd></div>
+              <div><dt>Location</dt><dd>Switzerland, Permit B</dd></div>
             </dl>
             <p className="pf-editorial-standard" id="editorial-standard">
               <strong>About the work.</strong> Case studies explain my responsibilities and decisions.
               Independent reference architectures are labelled separately; employer and client details stay private.
             </p>
           </div>
-          <div className="pf-spectrum" data-reveal>
+          <div className="pf-spectrum">
             <p className="pf-spectrum-title">Technical spectrum</p>
             {spectrum.map((item) => (
               <div key={item.title}><h3>{item.title}</h3><p>{item.detail}</p></div>
@@ -361,8 +334,8 @@ function PortfolioHome() {
         </section>
 
         <section className="pf-contact" id="contact">
-          <p className="pf-eyebrow">05 / Contact</p>
-          <div data-reveal>
+          <p className="pf-eyebrow">Contact</p>
+          <div>
             <h2>Need a leader for complex platforms and AI transformation?</h2>
             <p>Let’s discuss a permanent leadership role or a contract to lead platform strategy, engineering delivery or AI transformation. {professionalProfile.region}</p>
             <a className="pf-button pf-button--light" href={`mailto:${EMAIL}?subject=Engineering%20leadership%20role%20or%20contract`}>Discuss a role or contract <Arrow diagonal /></a>
@@ -404,18 +377,18 @@ function CaseStudyPage({ study, path }) {
             </div>
             <p>{study.intro}</p>
           </div>
-          <div className="pf-article-meta" aria-label="Article details" data-reveal>
+          <div className="pf-article-meta" aria-label="Article details">
             <p><span>Author</span><strong>Luis Parada</strong></p>
             <p><span>Status</span><strong>{study.status}</strong></p>
             <p><span>Last reviewed</span><strong><time dateTime={professionalProfile.reviewedOn}>{professionalProfile.reviewedLabel}</time></strong></p>
           </div>
-          <aside className="pf-editorial-note" id="evidence-basis" data-reveal>
+          <aside className="pf-editorial-note" id="evidence-basis">
             <span>Evidence basis</span>
             <p>{study.editorialBasis}</p>
           </aside>
           <ExecutiveSummary id="case-summary" title={study.summaryTitle} items={study.summary} />
           {study.platformDetail ? <PlatformSectionNav /> : null}
-          <div className="pf-case-art" data-reveal>
+          <div className="pf-case-art">
             <img
               src={study.image}
               data-case-art={path}
@@ -429,7 +402,7 @@ function CaseStudyPage({ study, path }) {
           {study.facts.map((fact) => <div key={fact.label}><strong>{fact.value}</strong><span>{fact.label}</span></div>)}
         </section>
         {study.roleSummary && (
-          <section className="pf-role-summary" aria-labelledby="role-summary-title" data-reveal>
+          <section className="pf-role-summary" aria-labelledby="role-summary-title">
             <p className="pf-eyebrow">My role</p>
             <h2 id="role-summary-title">{study.roleSummary}</h2>
           </section>
@@ -437,13 +410,13 @@ function CaseStudyPage({ study, path }) {
         {study.platformDetail ? <PlatformDeepDive /> : null}
         {study.decisions && (
           <section className="pf-decisions" aria-labelledby="key-decisions-title">
-            <div className="pf-decisions-heading" data-reveal>
+            <div className="pf-decisions-heading">
               <p className="pf-eyebrow">Key decisions</p>
               <h2 id="key-decisions-title">What I chose and why it mattered.</h2>
             </div>
             <div className="pf-decisions-grid">
               {study.decisions.map((decision, index) => (
-                <article data-reveal style={{ '--delay': `${index * 60}ms` }} key={decision.title}>
+                <article key={decision.title}>
                   <span>{String(index + 1).padStart(2, '0')}</span>
                   <h3>{decision.title}</h3>
                   <p>{decision.detail}</p>
@@ -454,7 +427,7 @@ function CaseStudyPage({ study, path }) {
         )}
         <section className="pf-case-chapters">
           {study.chapters.map((chapter, index) => (
-            <article data-reveal key={chapter.label}>
+            <article key={chapter.label}>
               <span>{String(index + 1).padStart(2, '0')} / {chapter.label}</span>
               <h2>{chapter.title}</h2>
               <p>{chapter.copy}</p>
@@ -462,7 +435,7 @@ function CaseStudyPage({ study, path }) {
           ))}
         </section>
         {study.flow && (
-          <section className="pf-reference-flow" aria-labelledby="reference-flow-title" data-reveal>
+          <section className="pf-reference-flow" aria-labelledby="reference-flow-title">
             <p className="pf-eyebrow">Text architecture</p>
             <h2 id="reference-flow-title">How a grounded answer moves through the system.</h2>
             <ol>
@@ -474,19 +447,19 @@ function CaseStudyPage({ study, path }) {
         )}
         {study.questions && (
           <section className="pf-answer-section" aria-labelledby="technical-answers-title">
-            <div className="pf-answer-heading" data-reveal>
+            <div className="pf-answer-heading">
               <p className="pf-eyebrow">Technical answers</p>
               <h2 id="technical-answers-title">The architecture, in plain language.</h2>
             </div>
             <div className="pf-answer-grid">
-              {study.questions.map((item, index) => (
-                <article data-reveal style={{ '--delay': `${index * 60}ms` }} key={item.question}>
+              {study.questions.map((item) => (
+                <article key={item.question}>
                   <h3>{item.question}</h3>
                   <p>{item.answer}</p>
                 </article>
               ))}
             </div>
-            <div className="pf-references" data-reveal>
+            <div className="pf-references">
               <p>Primary technical references</p>
               <div>
                 {study.references.map((reference) => (
@@ -498,7 +471,7 @@ function CaseStudyPage({ study, path }) {
             </div>
           </section>
         )}
-        <section className="pf-ownership" data-reveal>
+        <section className="pf-ownership">
           <p className="pf-eyebrow">My scope</p>
           <h2>{study.ownership}</h2>
         </section>
@@ -514,10 +487,10 @@ function CaseStudyPage({ study, path }) {
 
 function LeadershipProfile() {
   const scope = [
-    ['Organisation', '5 direct managers · 26 people · 6 countries'],
-    ['Platform scope', '3 live brands · 40 transactional markets'],
-    ['System ownership', 'Services · integrations · queues · workers'],
-    ['Operating remit', 'Architecture · delivery · reliability'],
+    ['Organisation', '26 people, five managers, six countries'],
+    ['Platform scope', 'Three live brands, 40 transactional markets'],
+    ['System ownership', 'Services, integrations, queues and workers'],
+    ['Operating remit', 'Architecture, delivery and reliability'],
   ]
   const remit = [
     {
@@ -547,20 +520,21 @@ function LeadershipProfile() {
   ]
 
   return (
-    <div className="pf-shell pf-profile-shell">
+    <div className="pf-shell pf-native pf-profile-shell">
       <PortfolioHeader compact />
+      <NativeShell page={{ title: 'Leadership profile' }} path="/leadership-profile" email={EMAIL} linkedin={LINKEDIN_PROFILE} Link={RouteLink} />
       <main>
         <section className="pf-profile-hero" id="top">
           <nav className="pf-breadcrumb" aria-label="Breadcrumb">
             <RouteLink to="/">Home</RouteLink><span aria-hidden="true">/</span><span aria-current="page">Leadership profile</span>
           </nav>
-          <div className="pf-profile-heading" data-reveal>
+          <div className="pf-profile-heading">
             <div>
-              <p className="pf-eyebrow">Head / Director of Engineering · Applied AI Leadership</p>
-              <h1>I lead complex platforms, engineering teams and AI transformation.</h1>
+              <p className="pf-eyebrow">Head and Director of Engineering roles and contracts</p>
+              <h1>Platform owner and engineering leader for complex systems and AI transformation.</h1>
             </div>
             <div>
-              <p>As Global Head of Digital Engineering, I lead a 26-person organisation across six countries from Switzerland. I bring the leadership to align managers and teams, the technical depth to own distributed platforms, and experience establishing AI delivery practices.</p>
+              <p>As Global Head of Digital Engineering, I own the shared commerce platform behind three brand launches and lead a 26-person organisation across six countries from Switzerland. I also run an AI-DLC workflow, in which specialist AI agents develop and test and people approve production releases.</p>
               <div className="pf-profile-actions">
                 <a className="pf-button pf-button--primary" href={`mailto:${EMAIL}?subject=Engineering%20leadership%20role%20or%20contract`}>Discuss a role or contract <Arrow diagonal /></a>
                 <a className="pf-button" href={LINKEDIN_PROFILE} target="_blank" rel="noopener noreferrer">View LinkedIn profile <Arrow diagonal /></a>
@@ -570,19 +544,19 @@ function LeadershipProfile() {
         </section>
 
         <section className="pf-profile-impact" aria-label="Leadership scope">
-          {scope.map(([label, value], index) => (
-            <article data-reveal style={{ '--delay': `${index * 50}ms` }} key={label}><span>{label}</span><strong>{value}</strong></article>
+          {scope.map(([label, value]) => (
+            <article key={label}><span>{label}</span><strong>{value}</strong></article>
           ))}
         </section>
 
         <section className="pf-profile-section pf-engagement-options" id="opportunities" aria-labelledby="opportunities-title">
-          <div className="pf-profile-section-heading" data-reveal>
+          <div className="pf-profile-section-heading">
             <p className="pf-eyebrow">Roles & contracts</p>
             <h2 id="opportunities-title">Engineering leadership for your next stage.</h2>
           </div>
           <div className="pf-engagement-grid">
             {engagementOptions.map((option) => (
-              <article key={option.title} data-reveal>
+              <article key={option.title}>
                 <h3>{option.title}</h3>
                 <p>{option.detail}</p>
                 <a className="pf-text-link" href={`mailto:${EMAIL}?subject=${encodeURIComponent(option.subject)}`}>{option.action} <Arrow diagonal /></a>
@@ -593,14 +567,14 @@ function LeadershipProfile() {
         </section>
 
         <section className="pf-profile-section">
-          <div className="pf-profile-section-heading" data-reveal>
+          <div className="pf-profile-section-heading">
             <p className="pf-eyebrow">What you can hire me to lead</p>
             <h2>Teams, platforms and transformation. One accountable leader.</h2>
           </div>
           <div className="pf-profile-remit">
-            {remit.map((item, index) => (
-              <article data-reveal style={{ '--delay': `${index * 50}ms` }} key={item.title}>
-                <span>{String(index + 1).padStart(2, '0')}</span><h3>{item.title}</h3><p>{item.detail}</p>
+            {remit.map((item) => (
+              <article key={item.title}>
+                <h3>{item.title}</h3><p>{item.detail}</p>
                 <RouteLink className="pf-text-link" to={item.link}>{item.cta} <Arrow /></RouteLink>
               </article>
             ))}
@@ -608,13 +582,13 @@ function LeadershipProfile() {
         </section>
 
         <section className="pf-profile-section pf-profile-experience" aria-labelledby="profile-experience-title">
-          <div className="pf-profile-section-heading" data-reveal>
+          <div className="pf-profile-section-heading">
             <p className="pf-eyebrow">Experience</p>
-            <h2 id="profile-experience-title">From hands-on engineering to global leadership.</h2>
+            <h2 id="profile-experience-title">From <span className="pf-nowrap">hands-on</span> engineering to global leadership.</h2>
           </div>
           <ol>
-            {career.map((entry, index) => (
-              <li data-reveal style={{ '--delay': `${index * 40}ms` }} key={`${entry.date}-${entry.role}`}>
+            {career.map((entry) => (
+              <li key={`${entry.date}-${entry.role}`}>
                 <span>{entry.date}</span>
                 <div><h3>{entry.role}</h3><strong>{entry.company}</strong><p>{entry.detail}</p></div>
               </li>
@@ -623,15 +597,15 @@ function LeadershipProfile() {
         </section>
 
         <section className="pf-profile-close">
-          <div data-reveal>
+          <div>
             <p className="pf-eyebrow">Roles & contracts</p>
             <h2>Let’s discuss the engineering challenge you need me to own.</h2>
           </div>
-          <dl data-reveal>
+          <dl>
             <div><dt>Education</dt><dd>B.Sc. Software Engineering</dd></div>
-            <div><dt>Languages</dt><dd>Spanish · Native<br />English · C1</dd></div>
-            <div><dt>Location</dt><dd>Switzerland · Permit B</dd></div>
-            <div><dt>Opportunities</dt><dd>Head / Director of Engineering · VP Engineering / CTO-level mandates · Applied AI leadership · Permanent roles or contracts</dd></div>
+            <div><dt>Languages</dt><dd>Spanish, native<br />English, C1</dd></div>
+            <div><dt>Location</dt><dd>Switzerland, Permit B</dd></div>
+            <div><dt>Opportunities</dt><dd>Head or Director of Engineering, VP Engineering, CTO-level mandates and applied AI leadership. Permanent roles or contracts.</dd></div>
           </dl>
           <a className="pf-button pf-button--light" href={`mailto:${EMAIL}?subject=Engineering%20leadership%20role%20or%20contract`}>Discuss a role or contract <Arrow diagonal /></a>
         </section>

@@ -216,7 +216,7 @@ export default function NativeShell({ study, page, path, email, linkedin, Link }
               </li>
             )
           })}
-          <li className="nt-nav-wide"><Link className="nt-tab" to="/leadership-profile"><Icon name="leadership" /><span>Leadership profile</span></Link></li>
+          <li className="nt-nav-wide"><Link className={`nt-tab${path === '/leadership-profile' ? ' nt-tab--current' : ''}`} aria-current={path === '/leadership-profile' ? 'page' : undefined} to="/leadership-profile"><Icon name="leadership" /><span>Leadership profile</span></Link></li>
           <li className="nt-nav-contact">
             <button className="nt-tab nt-tab--contact" type="button" onClick={() => sheetRef.current?.showModal()}>
               <Icon name="contact" /><span>Contact</span>

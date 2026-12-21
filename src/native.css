@@ -5,7 +5,7 @@
 .nt-nav,
 .nt-sheet:not([open]) { display: none; }
 
-@media (max-width: 1180px), (max-width: 1400px) and (pointer: coarse) {
+@media screen and (max-width: 1180px), screen and (max-width: 1400px) and (pointer: coarse) {
   :root:has(.pf-native) {
     --nt-ground: #f2f2ed;
     --nt-group: #ffffff;
@@ -66,13 +66,9 @@
   .pf-native > .pf-header,
   .pf-native > .pf-footer,
   .pf-native .pf-eyebrow,
-  .pf-native .pf-kicker,
-  .pf-native .pf-project-index,
   .pf-native .pf-hero-art,
-  .pf-native .pf-hero-note,
   .pf-native .pf-breadcrumb,
   .pf-native .pf-platform-domain-index,
-  .pf-native .pf-practice-grid article > span,
   .pf-native .pf-decisions-grid article > span,
   .pf-native .pf-case-chapters article > span,
   .pf-native .executive-summary-label { display: none; }
@@ -82,7 +78,6 @@
   .pf-native > main > .pf-hero { order: -3; }
   .pf-native > main > .pf-work { order: -2; }
   .pf-native > main > .pf-leadership { order: -1; }
-  .pf-native [data-reveal] { opacity: 1; transform: none; transition: none; }
 
   .pf-native a:focus-visible,
   .pf-native button:focus-visible,
@@ -202,6 +197,7 @@
   /* Home */
   .pf-native .pf-hero { display: block; min-height: 0; padding: 20px var(--nt-margin) 0; border: 0; }
   .pf-native .pf-hero::before { display: none; }
+  .pf-native .pf-kicker { margin: 0 0 12px; color: var(--nt-tint); font-family: var(--nt-ui); font-size: 17px; font-weight: 600; letter-spacing: 0; text-transform: none; }
   .pf-native .pf-lede { margin-top: 18px; color: var(--nt-secondary); font-size: 17px; line-height: 1.45; }
   .pf-native .pf-actions { flex-flow: row wrap; align-items: center; gap: 0 18px; margin-top: 22px; }
   .pf-native .pf-actions .pf-text-link { padding-inline: 0; }
@@ -228,7 +224,7 @@
   .pf-native .pf-section { scroll-margin-top: -36px; }
   .pf-native .pf-leadership-heading,
   .pf-native .pf-section-heading,
-  .pf-native .pf-practice-heading { display: block; max-width: 680px; }
+  .pf-native .pf-practice-heading { display: block; max-width: 680px; margin: 0; }
   .pf-native .pf-leadership-heading > div:last-child { max-width: none; }
   .pf-native .pf-leadership-heading > div:last-child > p,
   .pf-native .pf-section-heading > p,
@@ -324,6 +320,50 @@
   .pf-native .pf-contact .pf-button--light { margin-top: 22px; background: white; color: #0b3ec7; }
   .pf-native .pf-contact-opportunities { margin: 4px 0 0 -14px; color: white; }
   .pf-native .pf-contact nav { display: none; }
+
+  /* Leadership profile */
+  .pf-native .pf-profile-hero { max-width: none; margin: 0; padding: 12px var(--nt-margin) 0; border: 0; }
+  .pf-native .pf-profile-heading { display: block; margin: 0; }
+  .pf-native .pf-profile-heading > div:last-child { max-width: none; }
+  .pf-native .pf-profile-heading > div:last-child > p { max-width: 60ch; margin: 18px 0 0; color: var(--nt-secondary); font-size: 17px; line-height: 1.45; }
+  .pf-native .pf-profile-actions { display: flex; flex-flow: row wrap; margin-top: 22px; gap: 10px; }
+  .pf-native .pf-profile-actions .pf-button { flex: 1 1 200px; }
+  .pf-native .pf-profile-actions .pf-button:not(.pf-button--primary) { background: var(--nt-group); color: var(--nt-tint); }
+
+  .pf-native .pf-profile-impact { display: block; max-width: none; margin: 28px var(--nt-margin) 0; padding: 0; overflow: hidden; border: 0; border-radius: 14px; background: var(--nt-group); }
+  .pf-native .pf-profile-impact article,
+  .pf-native .pf-profile-impact article:first-child { position: relative; display: block; min-height: 0; padding: 13px 16px; border: 0; }
+  .pf-native .pf-profile-impact span { display: block; color: var(--nt-secondary); font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .pf-native .pf-profile-impact strong { display: block; max-width: none; margin-top: 2px; font-family: var(--nt-ui); font-size: 17px; font-weight: 600; line-height: 1.35; }
+
+  .pf-native .pf-profile-section { max-width: none; margin: 0; padding: 52px var(--nt-margin) 0; border: 0; scroll-margin-top: -36px; }
+  .pf-native .pf-profile-section-heading { display: block; }
+  .pf-native .pf-engagement-grid,
+  .pf-native .pf-profile-remit,
+  .pf-native .pf-profile-experience ol { display: block; margin: 20px 0 0; padding: 0; overflow: hidden; border: 0; border-radius: 14px; background: var(--nt-group); }
+  .pf-native .pf-engagement-grid article,
+  .pf-native .pf-engagement-grid article + article,
+  .pf-native .pf-profile-remit article,
+  .pf-native .pf-profile-experience li { position: relative; display: block; min-height: 0; padding: 14px 16px; border: 0; }
+  .pf-native .pf-profile-impact article + article::before,
+  .pf-native .pf-engagement-grid article + article::before,
+  .pf-native .pf-profile-remit article + article::before,
+  .pf-native .pf-profile-experience li + li::before { position: absolute; inset: 0 0 auto 16px; height: 1px; background: var(--nt-separator); content: ''; }
+  .pf-native .pf-profile-section h3 { margin: 0 0 2px; font-family: var(--nt-ui); font-size: 17px; font-weight: 600; letter-spacing: 0; line-height: 1.35; }
+  .pf-native .pf-profile-section article p,
+  .pf-native .pf-profile-experience p { max-width: 68ch; margin: 4px 0 0; color: var(--nt-secondary); font-size: 16px; line-height: 1.42; }
+  .pf-native .pf-profile-section article .pf-text-link { min-height: 44px; margin: 0; padding: 0; }
+  .pf-native .pf-profile-experience li > span { color: var(--nt-secondary); font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .pf-native .pf-profile-experience strong { margin: 0; color: var(--nt-secondary); font-size: 15px; font-weight: 400; }
+  .pf-native .pf-engagement-region { max-width: 68ch; margin: 12px 16px 0; padding: 0; border: 0; color: var(--nt-secondary); font-size: 15px; line-height: 1.45; }
+
+  .pf-native .pf-profile-close { margin: 56px var(--nt-margin) 0; padding: 28px 22px 22px; border-radius: 24px; }
+  .pf-native .pf-profile-close dl { display: block; margin: 18px 0 0; border: 0; }
+  .pf-native .pf-profile-close dl > div,
+  .pf-native .pf-profile-close dl > div + div { padding: 10px 0; border: 0; border-top: 1px solid rgb(255 255 255 / .35); }
+  .pf-native .pf-profile-close dt { font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+  .pf-native .pf-profile-close dd { margin: 2px 0 0; font-size: 16px; line-height: 1.42; }
+  .pf-native .pf-profile-close .pf-button--light { margin-top: 18px; background: white; color: #0b3ec7; }
 
   /* Case study */
   .pf-native .pf-case-hero { display: flex; padding: 0; flex-direction: column; }

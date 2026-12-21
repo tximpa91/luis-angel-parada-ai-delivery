@@ -1,13 +1,13 @@
 export const professionalProfile = {
   introduction:
-    'I’m Luis Parada, Global Head of Digital Engineering, based in Switzerland. I lead a 26-person organisation across six countries and chose the shared platform architecture behind three brand launches with the same engineering team. My work connects engineering leadership, distributed systems and AI engineering transformation.',
+    'I’m Luis Parada, based in Switzerland. As Global Head of Digital Engineering, I own the shared platform behind three brand launches with the same engineering team, and lead 26 people across six countries. I also run AI-DLC, a workflow in which specialist agents develop and test, and people approve production releases.',
   description:
-    'Luis Parada is an engineering leader based in Switzerland, specialising in distributed platforms and AI engineering transformation. As Global Head of Digital Engineering, he leads 26 people across six countries and owns the shared platform behind three brand launches with the same engineering team.',
+    'Luis Parada is a platform owner and engineering leader based in Switzerland, specialising in distributed platforms and AI engineering transformation. As Global Head of Digital Engineering, he leads 26 people across six countries and owns the shared platform behind three brand launches with the same engineering team.',
   region:
     'Based in Switzerland, open to leadership roles and contract engagements in Switzerland and remote teams across Europe.',
   reviewedOn: '2026-10-18',
   reviewedLabel: '18 October 2026',
-  dateModified: '2026-12-21T19:32:49Z',
+  dateModified: '2026-12-21T23:00:41Z',
 }
 
 // Every figure repeats a confirmed fact from portfolio.js and commercePlatform.js.
@@ -20,12 +20,13 @@ export const contactCard = {
     { id: 'markets', label: '40 markets', detail: 'Selling online' },
     { id: 'brands', label: 'Three brands', detail: 'Launched with the same team' },
     { id: 'platform', label: 'One shared platform', detail: 'Frontend, backend and infrastructure' },
+    { id: 'delivery', label: 'AI-DLC workflow', detail: 'AI agents develop and test, people approve releases' },
     { id: 'team', label: '26 people in six countries', detail: 'Five managers across engineering and delivery' },
   ],
   links: [
     { to: '/work/commerce-platform', label: 'The platform I own', detail: 'Architecture, decisions and operations' },
     { to: '/leadership-profile', label: 'Leadership profile', detail: 'Experience, roles and contracts' },
-    { to: '/ai-delivery', label: 'AI transformation', detail: 'How I bring AI into engineering delivery' },
+    { to: '/ai-delivery', label: 'AI-DLC and AI transformation', detail: 'How I bring AI into engineering delivery' },
     { to: '/', label: 'Full portfolio', detail: 'All selected work' },
   ],
 }
