@@ -46,6 +46,12 @@ function createHtml(pathname) {
     `<div id="root">${appMarkup}</div>`,
   )
 
+  // Match the theme class App.jsx sets, so the first paint has the right background.
+  if (pathname === '/ai-delivery') {
+    html = html.replace('<body class="portfolio-mode">', '<body class="ai-mode">')
+    html = html.replace(/(<meta name="theme-color"[^>]*content=")[^"]*/g, '$1#080808')
+  }
+
   if (resourceHints.length) {
     html = html.replace('</head>', `    ${resourceHints.join('\n    ')}\n  </head>`)
   }
@@ -53,9 +59,10 @@ function createHtml(pathname) {
   html = html.replace('</head>', `${fontPreloads}  </head>`)
 
   if (pathname === '/') {
+    // The inverse of NATIVE_QUERY in NativeShell.jsx, whose layout hides this image.
     html = html.replace(
       '</head>',
-      '    <link rel="preload" as="image" href="/assets/portfolio-systems.webp" media="(min-width: 1181px)" fetchpriority="high" />\n  </head>',
+      '    <link rel="preload" as="image" href="/assets/portfolio-systems.webp" media="(min-width: 1401px), (min-width: 1181px) and (pointer: fine), (min-width: 1181px) and (pointer: none)" fetchpriority="high" />\n  </head>',
     )
   }
 

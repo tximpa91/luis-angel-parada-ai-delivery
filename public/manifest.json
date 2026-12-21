@@ -1,0 +1,16 @@
+{
+  "name": "Luis Parada",
+  "short_name": "Luis Parada",
+  "description": "Engineering leadership, complex platforms and applied AI.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f2f2ed",
+  "theme_color": "#1358ff",
+  "icons": [
+    { "src": "/assets/app-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/app-icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

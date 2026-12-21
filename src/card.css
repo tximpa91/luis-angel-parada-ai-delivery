@@ -108,7 +108,7 @@
 .pf-card-email:hover,
 .pf-card-email:focus-visible {
   background: var(--pf-ink);
-  color: white;
+  color: var(--pf-on-ink);
 }
 
 .pf-card-hint {
@@ -124,7 +124,7 @@
   min-width: 0;
   padding: 38px clamp(26px, 3.5vw, 56px) 30px;
   overflow: hidden;
-  background: var(--pf-ink);
+  background: var(--pf-panel);
   color: white;
   flex-direction: column;
 }

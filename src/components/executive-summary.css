@@ -1,7 +1,7 @@
 .executive-summary {
   --summary-ink: var(--pf-ink, #090d14);
   --summary-muted: var(--pf-slate, #5c6676);
-  --summary-accent: var(--pf-blue, #1358ff);
+  --summary-accent: var(--pf-accent, #1358ff);
   --summary-line: var(--pf-line, #cfd4dc);
   max-width: var(--pf-max, 1600px);
   margin: 42px auto 0;

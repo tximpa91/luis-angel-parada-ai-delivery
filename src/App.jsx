@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import AIDeliveryPage from './pages/AIDeliveryPage.jsx'
 import ExecutiveSummary from './components/ExecutiveSummary.jsx'
+import NativeShell, { CareerList, isNativeLayout, NATIVE_QUERY, useNativeLayout } from './components/NativeShell.jsx'
 import PlatformDeepDive, { PlatformSectionNav } from './components/PlatformDeepDive.jsx'
 import { career, caseStudies, leadershipScope, practices, projects, spectrum } from './data/portfolio.js'
 import { engagementOptions, professionalProfile } from './data/profile.js'
@@ -32,6 +34,38 @@ function usePathname(initialPathname) {
   return [pathname, setPathname]
 }
 
+function showRoute(to) {
+  window.history.pushState({}, '', to)
+  flushSync(() => window.dispatchEvent(new PopStateEvent('popstate')))
+  const { hash } = new URL(to, window.location.origin)
+  if (hash) document.querySelector(hash)?.scrollIntoView({ behavior: 'instant' })
+  else window.scrollTo({ top: 0, behavior: 'instant' })
+}
+
+// On iPhone and iPad, a case study's artwork grows out of its card and shrinks
+// back into it. Both images carry the same data-case-art path.
+function navigate(to) {
+  const target = new URL(to, window.location.origin).pathname
+  const casePath = [target, window.location.pathname].find((path) => caseStudies[path]?.platformDetail)
+  const artwork = () => document.querySelector(`[data-case-art="${casePath}"]`)
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!casePath || target === window.location.pathname || !artwork() || reduced
+    || !document.startViewTransition || !isNativeLayout()) {
+    showRoute(to)
+    return
+  }
+
+  const setName = (name) => { if (artwork()) artwork().style.viewTransitionName = name }
+  setName('case-art')
+  const transition = document.startViewTransition(() => {
+    showRoute(to)
+    const carousel = artwork()?.closest('.pf-projects')
+    if (carousel) carousel.scrollLeft = artwork().closest('.pf-project').offsetLeft - carousel.offsetLeft - 20
+    setName('case-art')
+  })
+  transition.finished.finally(() => setName(''))
+}
+
 function RouteLink({ to, children, className = '', onNavigate, ...props }) {
   if (/^https?:\/\//.test(to)) {
     return (
@@ -44,14 +78,8 @@ function RouteLink({ to, children, className = '', onNavigate, ...props }) {
   const handleClick = (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || props.target === '_blank') return
     event.preventDefault()
-    window.history.pushState({}, '', to)
-    window.dispatchEvent(new PopStateEvent('popstate'))
-    const hash = new URL(to, window.location.origin).hash
-    window.setTimeout(() => {
-      if (hash) document.querySelector(hash)?.scrollIntoView({ behavior: 'instant' })
-      else window.scrollTo({ top: 0, behavior: 'instant' })
-    }, 0)
     onNavigate?.()
+    navigate(to)
   }
 
   return (
@@ -88,6 +116,20 @@ function usePortfolioEffects(pathname) {
     )
     elements.forEach((element) => observer.observe(element))
     return () => observer.disconnect()
+  }, [pathname])
+}
+
+// Match the browser toolbar and the Home Screen app to the page background.
+function useThemeColor(pathname) {
+  useEffect(() => {
+    const queries = [NATIVE_QUERY, '(prefers-color-scheme: dark)'].map((query) => window.matchMedia(query))
+    const update = () => {
+      const { backgroundColor } = getComputedStyle(document.body)
+      document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.content = backgroundColor })
+    }
+    update()
+    queries.forEach((query) => query.addEventListener('change', update))
+    return () => queries.forEach((query) => query.removeEventListener('change', update))
   }, [pathname])
 }
 
@@ -138,9 +180,37 @@ function PortfolioHeader({ compact = false }) {
 }
 
 function PortfolioHome() {
+  const native = useNativeLayout()
+  const leadership = (
+    <section className="pf-leadership" aria-labelledby="leadership-scope-title">
+      <div className="pf-leadership-heading" data-reveal>
+        <div>
+          <p className="pf-eyebrow">Leadership scope</p>
+          <h2 id="leadership-scope-title">Manager of managers.<br />Operator of systems.</h2>
+        </div>
+        <div>
+          <p>I connect organisation design, platform architecture and delivery economics, then stay accountable when the system is under pressure.</p>
+          <RouteLink className="pf-text-link" to="/leadership-profile">Read the full profile <Arrow /></RouteLink>
+        </div>
+      </div>
+      <div className="pf-leadership-grid">
+        {leadershipScope.map((item, index) => (
+          <article data-reveal style={{ '--delay': `${index * 60}ms` }} key={item.label}>
+            <strong>{item.value}</strong>
+            <span>{item.label}</span>
+            <p>{item.detail}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+
+  // On iPhone and iPad the case studies come first; native.css mirrors this order
+  // for the pre-rendered HTML.
   return (
-    <div className="pf-shell">
+    <div className="pf-shell pf-native">
       <PortfolioHeader />
+      <NativeShell path="/" email={EMAIL} linkedin={LINKEDIN_PROFILE} Link={RouteLink} />
       <main>
         <section className="pf-hero" id="top">
           <div className="pf-hero-copy">
@@ -158,7 +228,8 @@ function PortfolioHome() {
             <span className="pf-orbit pf-orbit--one" />
             <span className="pf-orbit pf-orbit--two" />
             <picture>
-              <source media="(max-width: 760px)" srcSet="/assets/portfolio-systems-mobile.webp" type="image/webp" />
+              {/* The iPhone and iPad layout hides this artwork, so give it an empty image instead of a download. */}
+              <source media={NATIVE_QUERY} srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
               <img
                 src="/assets/portfolio-systems.webp"
                 alt=""
@@ -175,27 +246,7 @@ function PortfolioHome() {
           </div>
         </section>
 
-        <section className="pf-leadership" aria-labelledby="leadership-scope-title">
-          <div className="pf-leadership-heading" data-reveal>
-            <div>
-              <p className="pf-eyebrow">Leadership scope</p>
-              <h2 id="leadership-scope-title">Manager of managers.<br />Operator of systems.</h2>
-            </div>
-            <div>
-              <p>I connect organisation design, platform architecture and delivery economics, then stay accountable when the system is under pressure.</p>
-              <RouteLink className="pf-text-link" to="/leadership-profile">Read the full profile <Arrow /></RouteLink>
-            </div>
-          </div>
-          <div className="pf-leadership-grid">
-            {leadershipScope.map((item, index) => (
-              <article data-reveal style={{ '--delay': `${index * 60}ms` }} key={item.label}>
-                <strong>{item.value}</strong>
-                <span>{item.label}</span>
-                <p>{item.detail}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+        {native ? null : leadership}
 
         <section className="pf-section pf-work" id="work">
           <div className="pf-section-heading" data-reveal>
@@ -220,6 +271,7 @@ function PortfolioHome() {
                 <RouteLink className="pf-project-media" to={project.link} aria-label={`${project.cta}: ${project.title}`}>
                   <img
                     src={project.image}
+                    data-case-art={project.link}
                     alt=""
                     width={project.imageWidth}
                     height={project.imageHeight}
@@ -232,6 +284,8 @@ function PortfolioHome() {
           </div>
         </section>
 
+        {native ? leadership : null}
+
         <section className="pf-section pf-career" id="career">
           <div className="pf-career-intro" data-reveal>
             <p className="pf-eyebrow">02 / Career</p>
@@ -239,7 +293,7 @@ function PortfolioHome() {
             <p>From hands-on product engineering to global digital leadership.</p>
             <RouteLink className="pf-text-link" to="/leadership-profile">Open leadership profile <Arrow /></RouteLink>
           </div>
-          <ol className="pf-timeline">
+          {native ? <CareerList /> : <ol className="pf-timeline">
             {career.map((entry, index) => (
               <li data-reveal style={{ '--delay': `${index * 40}ms` }} key={`${entry.date}-${entry.role}`}>
                 <span className="pf-date">{entry.date}</span>
@@ -251,7 +305,7 @@ function PortfolioHome() {
                 <p>{entry.detail}</p>
               </li>
             ))}
-          </ol>
+          </ol>}
         </section>
 
         <section className="pf-practice" id="practice">
@@ -318,10 +372,13 @@ function PortfolioHome() {
   )
 }
 
-function CaseStudyPage({ study }) {
+function CaseStudyPage({ study, path }) {
+  // Prototype scope: only the platform case study uses the iPhone and iPad layout.
+  const native = Boolean(study.platformDetail)
   return (
-    <div className="pf-shell pf-case-shell">
+    <div className={`pf-shell pf-case-shell${native ? ' pf-native' : ''}`}>
       <PortfolioHeader compact />
+      {native ? <NativeShell study={study} path={path} email={EMAIL} linkedin={LINKEDIN_PROFILE} Link={RouteLink} /> : null}
       <main>
         <section className="pf-case-hero" id="top">
           <nav className="pf-breadcrumb" aria-label="Breadcrumb">
@@ -352,6 +409,7 @@ function CaseStudyPage({ study }) {
           <div className="pf-case-art" data-reveal>
             <img
               src={study.image}
+              data-case-art={path}
               alt={study.imageAlt}
               width={study.imageWidth}
               height={study.imageHeight}
@@ -641,6 +699,7 @@ function NotFound() {
 function App({ initialPathname }) {
   const [pathname] = usePathname(initialPathname)
   usePortfolioEffects(pathname)
+  useThemeColor(pathname)
 
   useEffect(() => {
     const seo = getSeoForPath(pathname)
@@ -703,7 +762,7 @@ function App({ initialPathname }) {
   if (pathname === '/leadership-profile') return <LeadershipProfile />
   if (pathname === '/card') return <ContactCardPage />
   if (pathname === '/') return <PortfolioHome />
-  if (routeSeo[pathname] && caseStudies[pathname]) return <CaseStudyPage study={caseStudies[pathname]} />
+  if (routeSeo[pathname] && caseStudies[pathname]) return <CaseStudyPage study={caseStudies[pathname]} path={pathname} />
   return <NotFound />
 }
 
