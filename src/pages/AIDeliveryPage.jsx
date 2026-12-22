@@ -450,6 +450,17 @@ function ProofPack() {
         <div><span>Portfolio source</span><p>The public source includes the Docker build, Cloudflare Worker configuration, Terraform and this portfolio. It is not the implementation source for the organisation’s AI delivery automation.</p></div>
         <a href={SOURCE_REPOSITORY} target="_blank" rel="noreferrer">View source repository <Arrow /></a>
       </div>
+      <div className="proof-source reveal">
+        <div><span>Agents in the cloud</span><p>Alongside the delivery workflow, I have agents running in the cloud for security findings in code, payments health, platform health and security on edge traffic.</p></div>
+      </div>
+      <div className="proof-source reveal">
+        <div><span>Live AI product</span><p>I built and run Career Finder, an invite-only job board that uses Claude for fit estimates and deep research. It is a personal product, separate from the organisation’s AI-DLC workflow.</p></div>
+        <a href="https://careers.luisangelparada.com/demo">Try the live demo <Arrow /></a>
+      </div>
+      <div className="proof-source reveal">
+        <div><span>MCP server</span><p>This portfolio has its own public, read-only MCP server, so an AI assistant can look up my experience and cite the page it came from.</p></div>
+        <a href="/#ask">Connect your assistant <Arrow /></a>
+      </div>
     </section>
   )
 }

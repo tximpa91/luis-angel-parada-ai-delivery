@@ -77,6 +77,8 @@ jobs:
           curl --fail --silent http://127.0.0.1:8080/leadership-profile | grep -F "Platform owner and engineering leader for complex systems and AI transformation."
           curl --fail --silent http://127.0.0.1:8080/leadership-profile | grep -F "What you can hire me to lead"
           curl --fail --silent http://127.0.0.1:8080/leadership-profile | grep -F "Discuss a role or contract"
+          curl --fail --silent http://127.0.0.1:8080/leadership-profile | grep -F "Cloudflare, from DNS to AI"
+          curl --fail --silent http://127.0.0.1:8080/ | grep -F "Ask your AI assistant about me"
           curl --fail --silent http://127.0.0.1:8080/leadership-profile | grep -F '<link rel="canonical" href="https://luisangelparada.com/leadership-profile"'
           curl --fail --silent http://127.0.0.1:8080/work/commerce-platform | grep -F "Multibrand commerce architecture. Three brands, one shared platform."
           curl --fail --silent http://127.0.0.1:8080/work/commerce-platform | grep -F "Queues, topics &amp; background workers"

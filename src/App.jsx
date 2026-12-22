@@ -5,8 +5,8 @@ import ExecutiveSummary from './components/ExecutiveSummary.jsx'
 import NativeShell, { CareerList, Icon, isNativeLayout, NATIVE_QUERY, useNativeLayout } from './components/NativeShell.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
 import PlatformDeepDive, { PlatformSectionNav } from './components/PlatformDeepDive.jsx'
-import { career, caseStudies, leadershipScope, projects, spectrum } from './data/portfolio.js'
-import { background, contactCard, engagementOptions, linkedinProfile, professionalProfile } from './data/profile.js'
+import { career, caseStudies, cloudflareWork, leadershipScope, liveProducts, projects, spectrum } from './data/portfolio.js'
+import { background, contactCard, engagementOptions, linkedinProfile, mcpServerUrl, professionalProfile } from './data/profile.js'
 import { getSeoForPath, getStructuredData, routeSeo } from './seo.js'
 import { followTheme } from './theme.js'
 
@@ -41,6 +41,14 @@ function showRoute(to) {
   const { hash } = new URL(to, window.location.origin)
   if (hash) document.querySelector(hash)?.scrollIntoView({ behavior: 'instant' })
   else window.scrollTo({ top: 0, behavior: 'instant' })
+}
+
+// Mounting replaces the prerendered page, which cancels the browser's own jump to
+// a section. Reloads and Back keep the position the browser restores.
+function showInitialSection() {
+  const [entry] = performance.getEntriesByType('navigation')
+  if (entry && entry.type !== 'navigate') return
+  document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
 }
 
 // On iPhone and iPad, a case study's artwork grows out of its card and shrinks
@@ -173,6 +181,32 @@ function BackgroundFacts() {
   ))
 }
 
+function AskAssistant() {
+  const [status, setStatus] = useState('')
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(mcpServerUrl)
+      setStatus('Address copied.')
+    } catch {
+      setStatus('Select the address and copy it.')
+    }
+  }
+
+  return (
+    <div className="pf-ask" id="ask">
+      <div>
+        <h3>Ask your AI assistant about me</h3>
+        <p>Add this address as a custom connector in an assistant that supports MCP, then ask about my experience, platform work or availability.</p>
+      </div>
+      <div className="pf-ask-address">
+        <code>{mcpServerUrl}</code>
+        <button type="button" onClick={copy}>Copy address</button>
+        <span role="status" aria-live="polite">{status}</span>
+      </div>
+    </div>
+  )
+}
+
 function PortfolioHome() {
   const native = useNativeLayout()
 
@@ -297,6 +331,7 @@ function PortfolioHome() {
               <div key={item.title}><h3>{item.title}</h3><p>{item.detail}</p></div>
             ))}
           </div>
+          <AskAssistant />
         </section>
 
         <section className="pf-contact" id="contact">
@@ -546,6 +581,32 @@ function LeadershipProfile() {
           </div>
         </section>
 
+        <section className="pf-profile-section pf-profile-building" id="building" aria-labelledby="building-title">
+          <div className="pf-profile-section-heading">
+            <p className="pf-eyebrow">Technical depth</p>
+            <h2 id="building-title">Still building, from the edge to AI products.</h2>
+          </div>
+          <div className="pf-profile-remit">
+            <article className="pf-cloudflare">
+              <div>
+                <h3>{cloudflareWork.title}</h3><p>{cloudflareWork.detail}</p>
+                <RouteLink className="pf-text-link" to={cloudflareWork.link}>{cloudflareWork.cta} <Arrow /></RouteLink>
+              </div>
+              <dl>
+                {cloudflareWork.products.map(({ label, detail }) => (
+                  <div key={label}><dt>{label}</dt><dd>{detail}</dd></div>
+                ))}
+              </dl>
+            </article>
+            {liveProducts.map((item) => (
+              <article key={item.title}>
+                <h3>{item.title}</h3><p>{item.detail}</p>
+                <RouteLink className="pf-text-link" to={item.link}>{item.cta} <Arrow /></RouteLink>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="pf-profile-section pf-profile-experience" aria-labelledby="profile-experience-title">
           <div className="pf-profile-section-heading">
             <p className="pf-eyebrow">Experience</p>
@@ -644,6 +705,7 @@ function App({ initialPathname }) {
   usePortfolioEffects(pathname)
   useThemeColor(pathname)
   useEffect(followTheme, [])
+  useEffect(showInitialSection, [])
 
   useEffect(() => {
     const seo = getSeoForPath(pathname)

@@ -26,6 +26,13 @@
 - The AI product-discovery reference architecture is independent and conceptual;
   it was not commissioned or deployed for an employer or client.
 - Beyond Pricing and the concurrent Cogniflare engagement ended in April 2024.
+- Cloudflare (confirmed by Luis on 22 December 2026): hands-on work with DNS, TLS,
+  zones, redirect rules, WAF, Snippets, Workers, Queues, Containers, AI Gateway and
+  Zero Trust. He proposed and led the Akamai-to-Cloudflare migration, completed in
+  three months with no downtime. Do not say Zero Trust is fully rolled out.
+- Cloud agents: running for security findings in code, payments health, platform
+  health and security on edge traffic. Do not say they block attacks or change rules.
+- Career Finder and this site's MCP server are his own products on Cloudflare Workers.
 - Do not invent savings, performance gains, delivery percentages or endorsements.
 
 ## Architecture and important files
