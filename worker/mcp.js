@@ -2,7 +2,7 @@ import { createMcpHandler, McpServer } from '@modelcontextprotocol/server'
 import * as z from 'zod'
 import { transformationJourney } from '../src/data/aiTransformation.js'
 import { career, leadershipScope, projects, spectrum } from '../src/data/portfolio.js'
-import { contactCard, engagementOptions, professionalProfile } from '../src/data/profile.js'
+import { background, contactCard, engagementOptions, linkedinProfile, professionalProfile } from '../src/data/profile.js'
 import { routeSeo } from '../src/seo.js'
 import { markdownAssetPath } from './markdown.js'
 
@@ -57,6 +57,10 @@ ${list(career.map(({ date, role, company, detail }) => `${date}, ${role}, ${comp
 
 ${list(spectrum.map(({ title, detail }) => `${title}: ${detail}`))}
 
+## Background
+
+${list(background.map(({ label, lines }) => `${label}: ${lines.join('; ')}`))}
+
 ## Availability
 
 ${professionalProfile.region}
@@ -68,6 +72,7 @@ ${list(engagementOptions.map(({ title, detail }) => `${title}: ${detail}`))}
 ${list(pages.map(([path, seo]) => `${seo.breadcrumbLabel} (${SITE_URL}${path}): ${seo.description}`))}
 
 Contact: ${SITE_URL}/#contact
+LinkedIn: ${linkedinProfile}
 
 Profile reviewed on ${professionalProfile.reviewedLabel}.
 `
@@ -118,7 +123,7 @@ function createServer(env) {
 
   server.registerTool('get_profile', {
     title: 'Get profile',
-    description: 'Get an overview of Luis Parada: current role, leadership scope, selected work, AI transformation, experience, skills, availability for permanent and contract roles, and how to get in touch.',
+    description: 'Get an overview of Luis Parada: current role, leadership scope, selected work, AI transformation, experience, skills, education, languages, work permit, availability for permanent and contract roles, and how to get in touch.',
     annotations,
   }, async () => text(profileMarkdown()))
 

@@ -10,6 +10,14 @@ export const professionalProfile = {
   dateModified: '2026-12-22T17:53:27Z',
 }
 
+export const linkedinProfile = 'https://www.linkedin.com/in/luis-angel-parada/'
+
+export const background = [
+  { label: 'Education', lines: ['B.Sc. Software Engineering'] },
+  { label: 'Languages', lines: ['Spanish, native', 'English, C1'] },
+  { label: 'Location', lines: ['Switzerland, Permit B'] },
+]
+
 // Every figure repeats a confirmed fact from portfolio.js and commercePlatform.js.
 export const contactCard = {
   position: 'Platform owner and engineering leader',

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import AIDeliveryPage from './pages/AIDeliveryPage.jsx'
 import ExecutiveSummary from './components/ExecutiveSummary.jsx'
@@ -6,12 +6,11 @@ import NativeShell, { CareerList, Icon, isNativeLayout, NATIVE_QUERY, useNativeL
 import ThemeToggle from './components/ThemeToggle.jsx'
 import PlatformDeepDive, { PlatformSectionNav } from './components/PlatformDeepDive.jsx'
 import { career, caseStudies, leadershipScope, projects, spectrum } from './data/portfolio.js'
-import { contactCard, engagementOptions, professionalProfile } from './data/profile.js'
+import { background, contactCard, engagementOptions, linkedinProfile, professionalProfile } from './data/profile.js'
 import { getSeoForPath, getStructuredData, routeSeo } from './seo.js'
 import { followTheme } from './theme.js'
 
 const EMAIL = 'luisparada364@icloud.com'
-const LINKEDIN_PROFILE = 'https://www.linkedin.com/in/luis-angel-parada/'
 const SOURCE_REPOSITORY = 'https://github.com/tximpa91/luis-angel-parada-ai-delivery'
 
 function Arrow({ diagonal = false }) {
@@ -165,13 +164,22 @@ function PortfolioHeader({ compact = false }) {
   )
 }
 
+function BackgroundFacts() {
+  return background.map(({ label, lines }) => (
+    <div key={label}>
+      <dt>{label}</dt>
+      <dd>{lines.map((line, index) => <Fragment key={line}>{index > 0 ? <br /> : null}{line}</Fragment>)}</dd>
+    </div>
+  ))
+}
+
 function PortfolioHome() {
   const native = useNativeLayout()
 
   return (
     <div className="pf-shell pf-native">
       <PortfolioHeader />
-      <NativeShell path="/" email={EMAIL} linkedin={LINKEDIN_PROFILE} Link={RouteLink} />
+      <NativeShell path="/" email={EMAIL} linkedin={linkedinProfile} Link={RouteLink} />
       <main>
         <section className="pf-hero" id="top">
           <div className="pf-hero-copy">
@@ -276,9 +284,7 @@ function PortfolioHome() {
           <div className="pf-about-copy">
             <p>I stay close to the system. I lead through clear operating models, technical depth and evidence, so teams can move faster without losing control.</p>
             <dl>
-              <div><dt>Education</dt><dd>B.Sc. Software Engineering</dd></div>
-              <div><dt>Languages</dt><dd>Spanish, native<br />English, C1</dd></div>
-              <div><dt>Location</dt><dd>Switzerland, Permit B</dd></div>
+              <BackgroundFacts />
             </dl>
             <p className="pf-editorial-standard" id="editorial-standard">
               <strong>About the work.</strong> Case studies explain my responsibilities and decisions.
@@ -302,7 +308,7 @@ function PortfolioHome() {
             <RouteLink className="pf-text-link pf-contact-opportunities" to="/leadership-profile#opportunities">Explore roles and contract mandates <Arrow /></RouteLink>
           </div>
           <nav aria-label="Contact links">
-            <a href={LINKEDIN_PROFILE} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow diagonal /></a>
+            <a href={linkedinProfile} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow diagonal /></a>
             <a href={SOURCE_REPOSITORY} target="_blank" rel="noreferrer">View source <Arrow diagonal /></a>
             <a href={`mailto:${EMAIL}`}>Email <Arrow diagonal /></a>
           </nav>
@@ -319,7 +325,7 @@ function CaseStudyPage({ study, path }) {
   return (
     <div className={`pf-shell pf-case-shell${native ? ' pf-native' : ''}`}>
       <PortfolioHeader compact />
-      {native ? <NativeShell study={study} path={path} email={EMAIL} linkedin={LINKEDIN_PROFILE} Link={RouteLink} /> : null}
+      {native ? <NativeShell study={study} path={path} email={EMAIL} linkedin={linkedinProfile} Link={RouteLink} /> : null}
       <main>
         <section className="pf-case-hero" id="top">
           <nav className="pf-breadcrumb" aria-label="Breadcrumb">
@@ -481,7 +487,7 @@ function LeadershipProfile() {
   return (
     <div className="pf-shell pf-native pf-profile-shell">
       <PortfolioHeader compact />
-      <NativeShell page={{ title: 'Leadership profile' }} path="/leadership-profile" email={EMAIL} linkedin={LINKEDIN_PROFILE} Link={RouteLink} />
+      <NativeShell page={{ title: 'Leadership profile' }} path="/leadership-profile" email={EMAIL} linkedin={linkedinProfile} Link={RouteLink} />
       <main>
         <section className="pf-profile-hero" id="top">
           <nav className="pf-breadcrumb" aria-label="Breadcrumb">
@@ -496,7 +502,7 @@ function LeadershipProfile() {
               <p>As Global Head of Digital Engineering, I own the shared commerce platform behind three brand launches and lead a 26-person organisation across six countries from Switzerland. I also run an AI-DLC workflow, in which specialist AI agents develop and test and people approve production releases.</p>
               <div className="pf-profile-actions">
                 <a className="pf-button pf-button--primary" href={`mailto:${EMAIL}?subject=Engineering%20leadership%20role%20or%20contract`}>Discuss a role or contract <Arrow diagonal /></a>
-                <a className="pf-button" href={LINKEDIN_PROFILE} target="_blank" rel="noopener noreferrer">View LinkedIn profile <Arrow diagonal /></a>
+                <a className="pf-button" href={linkedinProfile} target="_blank" rel="noopener noreferrer">View LinkedIn profile <Arrow diagonal /></a>
               </div>
             </div>
           </div>
@@ -561,9 +567,7 @@ function LeadershipProfile() {
             <h2>Let’s discuss the engineering challenge you need me to own.</h2>
           </div>
           <dl>
-            <div><dt>Education</dt><dd>B.Sc. Software Engineering</dd></div>
-            <div><dt>Languages</dt><dd>Spanish, native<br />English, C1</dd></div>
-            <div><dt>Location</dt><dd>Switzerland, Permit B</dd></div>
+            <BackgroundFacts />
             <div><dt>Opportunities</dt><dd>Head or Director of Engineering, VP Engineering, CTO-level mandates and applied AI leadership. Permanent roles or contracts.</dd></div>
           </dl>
           <a className="pf-button pf-button--light" href={`mailto:${EMAIL}?subject=Engineering%20leadership%20role%20or%20contract`}>Discuss a role or contract <Arrow diagonal /></a>
@@ -578,7 +582,7 @@ function ContactCardPage() {
   return (
     <div className="pf-shell pf-native pf-card-shell">
       <PortfolioHeader compact />
-      <NativeShell page={{ title: 'Luis Parada' }} path="/card" email={EMAIL} linkedin={LINKEDIN_PROFILE} Link={RouteLink} />
+      <NativeShell page={{ title: 'Luis Parada' }} path="/card" email={EMAIL} linkedin={linkedinProfile} Link={RouteLink} />
       <main id="top" className="pf-card-main">
         <section className="pf-card" aria-labelledby="card-name">
           <div className="pf-card-intro">
@@ -589,7 +593,7 @@ function ContactCardPage() {
             <div className="pf-card-actions">
               <a className="pf-button pf-button--primary" href="/luis-angel-parada.vcf" download="Luis-Parada.vcf">Save my contact</a>
               <a className="pf-button pf-card-secondary" href={`mailto:${EMAIL}?subject=Great%20to%20meet%20you`}>Email</a>
-              <a className="pf-button pf-card-secondary" href={LINKEDIN_PROFILE} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a className="pf-button pf-card-secondary" href={linkedinProfile} target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
           </div>
 

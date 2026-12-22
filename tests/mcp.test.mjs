@@ -46,6 +46,7 @@ for (const mode of ['legacy', 'auto']) {
       assert.match(profile.content[0].text, /26 people in the organisation/)
       assert.match(profile.content[0].text, /Global Head of Digital Engineering/)
       for (const { title } of projects) assert.ok(profile.content[0].text.includes(title), title)
+      assert.match(profile.content[0].text, /Languages: Spanish, native; English, C1/)
       assert.match(profile.content[0].text, /https:\/\/careers\.luisangelparada\.com\/demo/)
       assert.doesNotMatch(profile.content[0].text, /undefined|\[object/)
 
