@@ -1,13 +1,13 @@
 export const professionalProfile = {
   introduction:
-    'I’m Luis Parada, based in Switzerland. As Global Head of Digital Engineering, I own the shared platform behind three brand launches with the same engineering team, and lead 26 people across six countries. I also run AI-DLC, a workflow in which specialist agents develop and test, and people approve production releases.',
+    'I’m Luis Parada, based in Switzerland. As Global Head of Digital Engineering at Breitling, I own the shared platform behind three brand launches with the same engineering team, and lead 26 people across six countries. I also run AI-DLC, a workflow in which specialist agents develop and test, and people approve production releases.',
   description:
-    'Luis Parada is a platform owner and engineering leader based in Switzerland, specialising in distributed platforms and AI engineering transformation. As Global Head of Digital Engineering, he leads 26 people across six countries and owns the shared platform behind three brand launches with the same engineering team.',
+    'Luis Parada is a platform owner and engineering leader based in Switzerland, specialising in distributed platforms and AI engineering transformation. As Global Head of Digital Engineering at Breitling, he leads 26 people across six countries and owns the shared platform behind three brand launches with the same engineering team.',
   region:
     'Based in Switzerland, open to leadership roles and contract engagements in Switzerland and remote teams across Europe.',
   reviewedOn: '2026-12-22',
   reviewedLabel: '22 December 2026',
-  dateModified: '2026-12-22T20:32:10Z',
+  dateModified: '2026-12-22T20:45:35Z',
 }
 
 export const linkedinProfile = 'https://www.linkedin.com/in/luis-angel-parada/'
@@ -16,19 +16,19 @@ export const mcpServerUrl = 'https://luisangelparada.com/mcp'
 
 export const background = [
   { label: 'Education', lines: ['M.Sc. Software Engineering', 'B.Sc. Computer Science'] },
-  { label: 'Languages', lines: ['Spanish, native', 'English, C1'] },
+  { label: 'Languages', lines: ['Spanish, native', 'English, C1', 'German, A1'] },
   { label: 'Location', lines: ['Switzerland, Permit B'] },
 ]
 
 // Every figure repeats a confirmed fact from portfolio.js and commercePlatform.js.
 export const contactCard = {
   position: 'Platform owner and engineering leader',
-  title: 'Global Head of Digital Engineering, Switzerland',
+  title: 'Global Head of Digital Engineering at Breitling',
   summary:
     'I own the shared commerce platform behind three brand launches, from architecture to operations, and lead the engineering organisation that delivers it.',
   layers: [
     { id: 'markets', label: '40 markets', detail: 'Selling online' },
-    { id: 'brands', label: 'Three brands', detail: 'Launched with the same team' },
+    { id: 'brands', label: 'Three brands', detail: 'Breitling, Gallet and Universal Genève' },
     { id: 'platform', label: 'One shared platform', detail: 'Frontend, backend and infrastructure' },
     { id: 'delivery', label: 'AI-DLC workflow', detail: 'AI agents develop and test, people approve releases' },
     { id: 'team', label: '26 people in six countries', detail: 'Five managers across engineering and delivery' },

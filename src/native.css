@@ -340,6 +340,9 @@
   .pf-native .pf-profile-section article .pf-text-link { min-height: 44px; margin: 0; padding: 0; }
   .pf-native .pf-profile-experience li > span { color: var(--nt-secondary); font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; }
   .pf-native .pf-profile-experience strong { margin: 0; color: var(--nt-secondary); font-size: 15px; font-weight: 400; }
+  .pf-native .pf-talk { margin: 4px 0 0; padding: 12px 0 0; border-top: 1px solid var(--nt-separator); }
+  .pf-native .pf-talk strong { margin: 2px 0 0; font-size: 16px; line-height: 1.42; }
+  .pf-native .pf-brand-links a { color: var(--nt-tint); text-decoration: none; }
   .pf-native .pf-cloudflare dl { margin: 4px 0 0; }
   .pf-native .pf-cloudflare dl > div { padding: 10px 0; border: 0; border-top: 1px solid var(--nt-separator); }
   .pf-native .pf-cloudflare dt { color: var(--nt-secondary); font-size: 15px; }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { aiDeliveryReferences } from '../data/references.js'
 import AITransformation from '../components/AITransformation.jsx'
 import ExecutiveSummary from '../components/ExecutiveSummary.jsx'
+import { productionAssistant } from '../data/portfolio.js'
 import { professionalProfile } from '../data/profile.js'
 
 const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL || 'luisparada364@icloud.com'
@@ -449,6 +450,9 @@ function ProofPack() {
       <div className="proof-source reveal">
         <div><span>Portfolio source</span><p>The public source includes the Docker build, Cloudflare Worker configuration, Terraform and this portfolio. It is not the implementation source for the organisation’s AI delivery automation.</p></div>
         <a href={SOURCE_REPOSITORY} target="_blank" rel="noreferrer">View source repository <Arrow /></a>
+      </div>
+      <div className="proof-source reveal">
+        <div><span>{productionAssistant.title}</span><p>{productionAssistant.detail}</p></div>
       </div>
       <div className="proof-source reveal">
         <div><span>Agents in the cloud</span><p>Alongside the delivery workflow, I have agents running in the cloud for security findings in code, payments health, platform health and security on edge traffic.</p></div>

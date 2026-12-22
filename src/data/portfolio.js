@@ -74,13 +74,18 @@ export const career = [
   {
     date: '2026 to present',
     role: 'Global Head of Digital Engineering',
-    company: 'Global luxury brand',
-    detail: 'Five direct managers and a 26-person organisation across six countries, with accountability for the technology roadmap, hiring, vendors, budgets, reliability and applied AI.',
+    company: 'Breitling',
+    detail: 'Five direct managers and a 26-person organisation across six countries, with accountability for the technology roadmap, hiring, vendors, budgets, reliability and applied AI. The platform handles 550 million to 1 billion requests a month, depending on the season.',
+    brands: [
+      { name: 'Breitling', link: 'https://www.breitling.com/' },
+      { name: 'Gallet', link: 'https://www.gallet.com/' },
+      { name: 'Universal Genève', link: 'https://www.universalgeneve.com/' },
+    ],
   },
   {
     date: '2024 to 2026',
     role: 'Delivery Lead, Digital Platforms',
-    company: 'Global luxury brand',
+    company: 'Breitling',
     detail: 'Led zero-to-production platform delivery, SDLC and release governance for a shared multibrand commerce architecture.',
   },
   {
@@ -126,7 +131,7 @@ export const spectrum = [
 export const cloudflareWork = {
   title: 'Cloudflare, from DNS to AI',
   detail:
-    'I proposed and led the Akamai-to-Cloudflare migration for a commerce platform selling in 40 markets, completed in three months with no downtime. I handled DNS, TLS, redirects and WAF myself, and still manage them with my team. I also run my own products on Cloudflare.',
+    'I proposed and led the Akamai-to-Cloudflare migration at Breitling. It took three months with no downtime and saves about USD 800,000 a year. I handled DNS, TLS, redirects and WAF myself, and still manage them with my team. I also run my own products on Cloudflare.',
   link: '/work/commerce-platform',
   cta: 'See the edge work in the platform case',
   products: [
@@ -135,6 +140,19 @@ export const cloudflareWork = {
     { label: 'Data and coordination', detail: 'Queues, Workflows, KV, D1, Durable Objects' },
     { label: 'AI', detail: 'AI Gateway' },
   ],
+  talk: {
+    title: 'Scaling Luxury E-Commerce: Infrastructure as Code, AI Gateways, and Edge Workers',
+    event: 'My talk at Cloudflare Immerse Zurich, 17 November 2026',
+    link: 'https://fieldmarketing.www.cloudflare.com/immerse-zurich-2026/session/4349512/scaling-luxury-e-commerce-infrastructure-as-code-ai-gateways-and-edge-workers',
+    cta: 'See the session',
+  },
+}
+
+// Separate from the conceptual product discovery architecture, which was never deployed.
+export const productionAssistant = {
+  title: 'AI assistant in production',
+  detail:
+    'I led the production delivery of the AI assistant on breitling.com. It uses retrieval-augmented generation on Amazon Bedrock for product discovery and recommendations, with guardrails and evaluation built in.',
 }
 
 export const liveProducts = [
@@ -160,7 +178,7 @@ export const caseStudies = {
     breadcrumbLabel: 'Global Commerce Platform',
     status: 'Engineering leadership case study',
     editorialBasis:
-      'First-hand engineering leadership case study focused on architecture decisions, delivery responsibilities and operational ownership. Employer and client identity are intentionally omitted.',
+      'First-hand engineering leadership case study focused on architecture decisions, delivery responsibilities and operational ownership. It describes the platform in general terms and leaves out internal implementation detail.',
     title: 'Multibrand commerce architecture. Three brands, one shared platform.',
     intro:
       'I own a distributed commerce platform and chose its multibrand architecture across frontend and backend. We launched three brands with the same engineering team, retaining distinct experiences and clear system boundaries.',
