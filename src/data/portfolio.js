@@ -96,7 +96,7 @@ export const career = [
     detail: 'Concurrent professional-services engagement alongside Beyond Pricing, delivering enterprise architecture assessments, MongoDB training and cloud platform work through April 2024.',
   },
   {
-    date: '2016 to 2021',
+    date: '2016 to 2022',
     role: 'Engineering foundations',
     company: 'Worldline · Techonrails · A3SEC · NAGRA · CEPSA',
     detail: 'Built the hands-on foundation across AWS migration, distributed systems, cybersecurity, product development and full-stack delivery.',

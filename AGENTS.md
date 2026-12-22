@@ -32,6 +32,8 @@
   three months with no downtime. Do not say Zero Trust is fully rolled out.
 - Cloud agents: running for security findings in code, payments health, platform
   health and security on edge traffic. Do not say they block attacks or change rules.
+- Education (confirmed by Luis on 22 November 2026): M.Sc. Software Engineering and
+  B.Sc. Computer Science.
 - Career Finder and this site's MCP server are his own products on Cloudflare Workers.
 - Do not invent savings, performance gains, delivery percentages or endorsements.
 
