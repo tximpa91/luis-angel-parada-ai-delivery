@@ -29,6 +29,31 @@ jobs:
               npm run deploy -- --dry-run --outdir=/tmp/wrangler-dry-run
             '
 
+      - name: Verify the MCP server in the Workers runtime
+        run: |
+          docker run --rm -d --name portfolio-worker -p 8787:8787 --entrypoint sh luis-angel-parada-deploy:ci -lc '
+            npm run build && npm run worker:dev -- --local --ip 0.0.0.0 --port 8787 --local-protocol https
+          '
+          for attempt in $(seq 1 60); do
+            if curl --insecure --fail --silent --output /dev/null https://127.0.0.1:8787/mcp; then
+              break
+            fi
+            sleep 1
+          done
+          call() {
+            curl --insecure --fail --silent https://127.0.0.1:8787/mcp \
+              --header 'Content-Type: application/json' \
+              --header 'Accept: application/json, text/event-stream' \
+              --data "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":$1}"
+          }
+          call '{"name":"get_profile","arguments":{}}' | grep -F "Global Head of Digital Engineering"
+          call '{"name":"read_page","arguments":{"path":"/ai-delivery"}}' | grep -F "L3 AI-DLC workflow"
+          curl --insecure --fail --silent https://127.0.0.1:8787/.well-known/ai-catalog.json | grep -F "https://luisangelparada.com/mcp/server-card"
+
+      - name: Stop Worker preview
+        if: always()
+        run: docker stop portfolio-worker || true
+
       - name: Validate Terraform
         run: |
           docker run --rm --entrypoint sh luis-angel-parada-deploy:ci -lc '

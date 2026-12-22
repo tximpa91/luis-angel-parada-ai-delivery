@@ -1,4 +1,16 @@
 import { markdownAssetPath, prefersMarkdown, varyOnAccept } from './markdown.js'
+// Do not import this lazily. Loading the MCP library during a request exceeds the
+// free plan's 10 ms CPU limit, while startup has a separate one-second limit.
+import { handleMcp, mcpPaths } from './mcp.js'
+
+function setSiteHeaders(headers) {
+  headers.set('Content-Signal', 'search=yes, ai-input=yes, ai-train=no, use=reference')
+  headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains')
+  headers.set('X-Content-Type-Options', 'nosniff')
+  headers.set('X-Frame-Options', 'DENY')
+  headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
+  headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+}
 
 export default {
   async fetch(request, env) {
@@ -8,6 +20,12 @@ export default {
       url.protocol = 'https:'
       url.hostname = 'luisangelparada.com'
       return Response.redirect(url.toString(), 308)
+    }
+
+    if (mcpPaths.includes(url.pathname)) {
+      const response = await handleMcp(request, env)
+      setSiteHeaders(response.headers)
+      return response
     }
 
     const negotiateMarkdown = ['GET', 'HEAD'].includes(request.method)
@@ -45,12 +63,7 @@ export default {
 
     const headers = new Headers(assetResponse.headers)
     varyOnAccept(headers)
-    headers.set('Content-Signal', 'search=yes, ai-input=yes, ai-train=no, use=reference')
-    headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains')
-    headers.set('X-Content-Type-Options', 'nosniff')
-    headers.set('X-Frame-Options', 'DENY')
-    headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
-    headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+    setSiteHeaders(headers)
 
     if (isMarkdown) {
       headers.set('Content-Type', 'text/markdown; charset=utf-8')

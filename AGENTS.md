@@ -38,6 +38,8 @@
 - `scripts/prerender.mjs`: static HTML generation and dateModified validation.
 - `public/sitemap.xml`: canonical indexable pages. `/card` is intentionally noindex.
 - `worker/index.js`: Cloudflare Worker serving static assets.
+- `worker/mcp.js`: public read-only MCP server at `/mcp`. It must only return
+  content that is already public on the site.
 - `README.md`: local, deployment and infrastructure workflow.
 
 ## Build and verification
