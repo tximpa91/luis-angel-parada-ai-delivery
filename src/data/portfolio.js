@@ -59,7 +59,7 @@ export const projects = [
   {
     title: 'Career Finder: AI Job Search',
     description:
-      'A live, invite-only job board I built and run: it searches public employer boards for each profile twice a day, uses Claude for fit estimates and deep research, and keeps a private shortlist.',
+      'A live, invite-only job board I built and run on Cloudflare: it searches public employer boards for each profile twice a day, uses Claude for fit estimates and deep research, and keeps a private shortlist.',
     link: 'https://careers.luisangelparada.com/demo',
     external: true,
     cta: 'Try the live demo',
@@ -114,11 +114,43 @@ export const spectrum = [
   },
   {
     title: 'Platforms',
-    detail: 'AWS, Kubernetes, Terraform, Cloudflare, Azure Service Bus, RQ, observability',
+    detail: 'AWS, Kubernetes, Terraform, Cloudflare (Workers, WAF, Zero Trust), Azure Service Bus, RQ, observability',
   },
   {
     title: 'Engineering',
     detail: 'Python, Go, TypeScript, distributed systems, APIs, data',
+  },
+]
+
+// Products confirmed by Luis or already described in the commerce case study.
+export const cloudflareWork = {
+  title: 'Cloudflare, from DNS to AI',
+  detail:
+    'I proposed and led the Akamai-to-Cloudflare migration for a commerce platform selling in 40 markets, completed in three months with no downtime. I handled DNS, TLS, redirects and WAF myself, and still manage them with my team. I also run my own products on Cloudflare.',
+  link: '/work/commerce-platform',
+  cta: 'See the edge work in the platform case',
+  products: [
+    { label: 'Network and security', detail: 'DNS, TLS, zones, redirect rules, WAF, Zero Trust' },
+    { label: 'Compute', detail: 'Workers, Snippets, Containers' },
+    { label: 'Data and coordination', detail: 'Queues, Workflows, KV, D1, Durable Objects' },
+    { label: 'AI', detail: 'AI Gateway' },
+  ],
+}
+
+export const liveProducts = [
+  {
+    title: 'Career Finder',
+    detail:
+      'A live, invite-only AI job board I built and run on Cloudflare Workers, D1 and Workflows. It searches public employer boards twice a day and uses Claude for fit estimates and deep research.',
+    link: 'https://careers.luisangelparada.com/demo',
+    cta: 'Try the live demo',
+  },
+  {
+    title: 'An MCP server for this portfolio',
+    detail:
+      'A public, read-only server that lets AI assistants look up my experience and case studies and link back to the source page. It runs on Cloudflare Workers.',
+    link: '/#ask',
+    cta: 'Connect your assistant',
   },
 ]
 

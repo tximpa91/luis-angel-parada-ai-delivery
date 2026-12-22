@@ -181,6 +181,7 @@ export function getStructuredData(pathname) {
       },
       { '@type': 'Thing', name: 'Global commerce platforms' },
       { '@type': 'Thing', name: 'Cloud architecture' },
+      { '@type': 'Thing', name: 'Cloudflare', sameAs: 'https://www.cloudflare.com/' },
     ],
     homeLocation: { '@type': 'Country', name: 'Switzerland' },
     hasOccupation: {

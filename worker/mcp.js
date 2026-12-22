@@ -1,7 +1,7 @@
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server'
 import * as z from 'zod'
 import { transformationJourney } from '../src/data/aiTransformation.js'
-import { career, leadershipScope, projects, spectrum } from '../src/data/portfolio.js'
+import { career, cloudflareWork, leadershipScope, liveProducts, projects, spectrum } from '../src/data/portfolio.js'
 import { background, contactCard, engagementOptions, linkedinProfile, professionalProfile } from '../src/data/profile.js'
 import { routeSeo } from '../src/seo.js'
 import { markdownAssetPath } from './markdown.js'
@@ -12,7 +12,7 @@ const MCP_URL = `${SITE_URL}/mcp`
 const serverInfo = {
   name: 'com.luisangelparada/portfolio',
   title: 'Luis Parada: portfolio',
-  version: '1.1.0',
+  version: '1.2.0',
   description: 'Read-only facts about Luis Parada: leadership scope, experience, case studies and availability.',
   websiteUrl: SITE_URL,
 }
@@ -44,6 +44,16 @@ ${list(contactCard.layers.map(({ label, detail }) => `${label}: ${detail}`))}
 ## Selected work
 
 ${list(projects.map(({ title, description, link }) => `${title} (${new URL(link, SITE_URL)}): ${description}`))}
+
+## Cloudflare
+
+${cloudflareWork.detail}
+
+${list(cloudflareWork.products.map(({ label, detail }) => `${label}: ${detail}`))}
+
+## Live products
+
+${list(liveProducts.map(({ title, detail, link }) => `${title} (${new URL(link, SITE_URL)}): ${detail}`))}
 
 ## AI transformation
 
@@ -123,7 +133,7 @@ function createServer(env) {
 
   server.registerTool('get_profile', {
     title: 'Get profile',
-    description: 'Get an overview of Luis Parada: current role, leadership scope, selected work, AI transformation, experience, skills, education, languages, work permit, availability for permanent and contract roles, and how to get in touch.',
+    description: 'Get an overview of Luis Parada: current role, leadership scope, selected work, Cloudflare experience, live products, AI transformation, experience, skills, education, languages, work permit, availability for permanent and contract roles, and how to get in touch.',
     annotations,
   }, async () => text(profileMarkdown()))
 
