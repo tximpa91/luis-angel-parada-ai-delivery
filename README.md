@@ -64,7 +64,7 @@ sign-in, stores nothing and calls no other service or model.
 
 | Tool | Returns |
 | --- | --- |
-| `get_profile` | Current role, leadership scope, experience, skills, availability and contact link |
+| `get_profile` | Current role, leadership scope, selected work, AI transformation, experience, skills, availability and contact link |
 | `search_portfolio` | Up to five page sections matching a query, with their URLs |
 | `read_page` | One full indexable page as Markdown |
 

@@ -5,9 +5,9 @@ export const professionalProfile = {
     'Luis Parada is a platform owner and engineering leader based in Switzerland, specialising in distributed platforms and AI engineering transformation. As Global Head of Digital Engineering, he leads 26 people across six countries and owns the shared platform behind three brand launches with the same engineering team.',
   region:
     'Based in Switzerland, open to leadership roles and contract engagements in Switzerland and remote teams across Europe.',
-  reviewedOn: '2026-10-18',
-  reviewedLabel: '18 October 2026',
-  dateModified: '2026-12-21T23:00:41Z',
+  reviewedOn: '2026-12-22',
+  reviewedLabel: '22 December 2026',
+  dateModified: '2026-12-22T17:53:27Z',
 }
 
 // Every figure repeats a confirmed fact from portfolio.js and commercePlatform.js.
