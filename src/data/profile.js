@@ -7,7 +7,7 @@ export const professionalProfile = {
     'Based in Switzerland, open to leadership roles and contract engagements in Switzerland and remote teams across Europe.',
   reviewedOn: '2026-12-22',
   reviewedLabel: '22 December 2026',
-  dateModified: '2026-12-22T18:05:03Z',
+  dateModified: '2026-12-22T20:29:29Z',
 }
 
 export const linkedinProfile = 'https://www.linkedin.com/in/luis-angel-parada/'
@@ -15,7 +15,7 @@ export const linkedinProfile = 'https://www.linkedin.com/in/luis-angel-parada/'
 export const mcpServerUrl = 'https://luisangelparada.com/mcp'
 
 export const background = [
-  { label: 'Education', lines: ['B.Sc. Software Engineering'] },
+  { label: 'Education', lines: ['M.Sc. Software Engineering', 'B.Sc. Computer Science'] },
   { label: 'Languages', lines: ['Spanish, native', 'English, C1'] },
   { label: 'Location', lines: ['Switzerland, Permit B'] },
 ]
