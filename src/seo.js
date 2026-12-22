@@ -97,7 +97,7 @@ export const routeSeo = {
     articleSection: 'Platform Engineering',
     keywords: ['multibrand architecture', 'distributed systems', 'Azure Service Bus', 'RQ workers', 'platform engineering', 'engineering leadership'],
     abstract: 'A first-hand engineering leadership case study of three brands launched with the same engineering team, explaining Luis Parada’s shared frontend and backend architecture, asynchronous execution, data ownership and operational responsibilities.',
-    backstory: 'A first-hand account of architecture decisions, delivery responsibilities and operational ownership. Employer and client identity are intentionally omitted.',
+    backstory: 'A first-hand account of architecture decisions, delivery responsibilities and operational ownership. It describes the platform in general terms and leaves out internal implementation detail.',
     about: ['Multibrand architecture', 'Distributed systems', 'Azure Service Bus', 'Background workers', 'Platform engineering', 'Continuous delivery'],
     dateModified: professionalProfile.dateModified,
   },
@@ -165,7 +165,11 @@ export function getStructuredData(pathname) {
     alternateName: ['Luis Angel Parada', 'Luis Ángel Parada Rodríguez'],
     url: `${SITE_URL}/`,
     jobTitle: 'Global Head of Digital Engineering',
-    description: professionalProfile.description,
+    // The case studies do not name the employer, in the text or here.
+    ...(pathname.startsWith('/work/') ? {} : {
+      description: professionalProfile.description,
+      worksFor: { '@type': 'Organization', name: 'Breitling', url: 'https://www.breitling.com/' },
+    }),
     sameAs: [
       'https://www.linkedin.com/in/luis-angel-parada',
       'https://github.com/tximpa91',

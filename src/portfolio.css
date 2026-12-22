@@ -997,6 +997,10 @@ body.ai-mode {
 .pf-cloudflare dl > div:last-child { border-bottom: 0; }
 .pf-cloudflare dt { color: var(--pf-slate); font-size: 14px; }
 .pf-cloudflare dd { margin: 2px 0 0; font-size: 17px; line-height: 1.5; }
+.pf-talk { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--pf-line); }
+.pf-talk strong { display: block; margin-top: 6px; font-size: 17px; font-weight: 600; line-height: 1.45; }
+.pf-profile-remit .pf-talk .pf-text-link { margin-top: 12px; }
+.pf-brand-links a { color: var(--pf-ink); text-decoration: underline; text-underline-offset: 3px; }
 
 .pf-engagement-options { scroll-margin-top: 100px; }
 .pf-engagement-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 42px; border-top: 1px solid var(--pf-line); }

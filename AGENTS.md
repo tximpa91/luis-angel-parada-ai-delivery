@@ -7,8 +7,9 @@
   applied AI transformation as complementary strengths.
 - Support both permanent senior leadership roles and contract or interim mandates.
   Luis is based in Switzerland and is interested in Switzerland and remote Europe.
-- Keep employer and client identities out of the case studies. Do not add company
-  branding or publish internal implementation material from other repositories.
+- The career history and profile name Breitling, Gallet and Universal Genève as plain
+  text and links. Keep employer and client identities out of the case studies. Do not
+  add company branding or publish internal implementation material from other repositories.
 - Use the facts in `src/data/` and the user's confirmed corrections. Ask concise
   questions one at a time when a new claim needs evidence; do not request a CV.
 - Avoid em dashes in public copy. Preserve the established visual identity.
@@ -32,10 +33,16 @@
   three months with no downtime. Do not say Zero Trust is fully rolled out.
 - Cloud agents: running for security findings in code, payments health, platform
   health and security on edge traffic. Do not say they block attacks or change rules.
+- Breitling migration saving: about USD 800,000 a year. Platform traffic: 550 million to
+  1 billion requests a month. Both are on Luis's public LinkedIn profile.
+- Only Breitling and Gallet sell online in the 40 markets. Do not say Universal Genève does.
+- Talk: Cloudflare Immerse Zurich, 17 November 2026.
+- The AI assistant on breitling.com is in production. Keep it separate from the
+  conceptual product-discovery architecture.
 - Education (confirmed by Luis on 22 November 2026): M.Sc. Software Engineering and
   B.Sc. Computer Science.
 - Career Finder and this site's MCP server are his own products on Cloudflare Workers.
-- Do not invent savings, performance gains, delivery percentages or endorsements.
+- Do not invent other savings, performance gains, delivery percentages or endorsements.
 
 ## Architecture and important files
 

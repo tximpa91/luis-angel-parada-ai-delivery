@@ -48,6 +48,8 @@ for (const mode of ['legacy', 'auto']) {
       for (const { title } of projects) assert.ok(profile.content[0].text.includes(title), title)
       assert.match(profile.content[0].text, /Network and security: DNS, TLS, zones, redirect rules, WAF, Zero Trust/)
       assert.match(profile.content[0].text, /Languages: Spanish, native; English, C1/)
+      assert.match(profile.content[0].text, /Brands on the platform: Breitling, Gallet, Universal Genève\./)
+      assert.match(profile.content[0].text, /Cloudflare Immerse Zurich, 17 November 2026/)
       assert.match(profile.content[0].text, /https:\/\/careers\.luisangelparada\.com\/demo/)
       assert.doesNotMatch(profile.content[0].text, /undefined|\[object/)
 
@@ -82,6 +84,13 @@ test('read_page returns every indexable page and nothing else', async () => {
     assert.ok(await traversal.then(({ isError }) => isError, () => true))
   } finally {
     await client.close()
+  }
+})
+
+test('case studies do not name the employer', async () => {
+  for (const path of indexableRoutes.filter((route) => route.startsWith('/work/'))) {
+    const html = await readFile(resolve(import.meta.dirname, '../dist', `.${path}`, 'index.html'), 'utf8')
+    assert.doesNotMatch(html, /Breitling|Gallet|Universal Gen/i, path)
   }
 })
 

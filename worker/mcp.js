@@ -1,7 +1,7 @@
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server'
 import * as z from 'zod'
 import { transformationJourney } from '../src/data/aiTransformation.js'
-import { career, cloudflareWork, leadershipScope, liveProducts, projects, spectrum } from '../src/data/portfolio.js'
+import { career, cloudflareWork, leadershipScope, liveProducts, productionAssistant, projects, spectrum } from '../src/data/portfolio.js'
 import { background, contactCard, engagementOptions, linkedinProfile, professionalProfile } from '../src/data/profile.js'
 import { routeSeo } from '../src/seo.js'
 import { markdownAssetPath } from './markdown.js'
@@ -12,14 +12,14 @@ const MCP_URL = `${SITE_URL}/mcp`
 const serverInfo = {
   name: 'com.luisangelparada/portfolio',
   title: 'Luis Parada: portfolio',
-  version: '1.2.0',
+  version: '1.3.0',
   description: 'Read-only facts about Luis Parada: leadership scope, experience, case studies and availability.',
   websiteUrl: SITE_URL,
 }
 
 const instructions = `Public, read-only information about Luis Parada, a platform owner and engineering leader based in Switzerland. The content is the same as on ${SITE_URL}.
 Start with get_profile. Use search_portfolio for a specific topic and read_page for a full case study. Cite the page URL when you use its content.
-Report only what the pages say. Current employer and client names are left out on purpose, so do not guess them. The L3 AI-DLC workflow is operating, while L4 is still being implemented. The AI product discovery architecture is conceptual and was never deployed.`
+Report only what the pages say. Luis works at Breitling. Client names and internal employer details are left out on purpose, so do not guess them. The L3 AI-DLC workflow is operating, while L4 is still being implemented. The AI product discovery architecture is conceptual and was never deployed.`
 
 // Every indexable page is available, so new routes need no change here.
 const pages = Object.entries(routeSeo).filter(([, seo]) => !seo.robots?.includes('noindex'))
@@ -51,6 +51,12 @@ ${cloudflareWork.detail}
 
 ${list(cloudflareWork.products.map(({ label, detail }) => `${label}: ${detail}`))}
 
+${cloudflareWork.talk.event}: "${cloudflareWork.talk.title}" (${cloudflareWork.talk.link})
+
+## ${productionAssistant.title}
+
+${productionAssistant.detail}
+
 ## Live products
 
 ${list(liveProducts.map(({ title, detail, link }) => `${title} (${new URL(link, SITE_URL)}): ${detail}`))}
@@ -61,7 +67,7 @@ ${list(transformationJourney.map(({ title, focus, detail }) => `${title} (${focu
 
 ## Experience
 
-${list(career.map(({ date, role, company, detail }) => `${date}, ${role}, ${company}: ${detail}`))}
+${list(career.map(({ date, role, company, detail, brands }) => `${date}, ${role}, ${company}: ${detail}${brands ? ` Brands on the platform: ${brands.map(({ name }) => name).join(', ')}.` : ''}`))}
 
 ## Skills
 

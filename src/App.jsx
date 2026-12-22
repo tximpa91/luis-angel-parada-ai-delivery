@@ -322,7 +322,7 @@ function PortfolioHome() {
             </dl>
             <p className="pf-editorial-standard" id="editorial-standard">
               <strong>About the work.</strong> Case studies explain my responsibilities and decisions.
-              Independent reference architectures are labelled separately; employer and client details stay private.
+              Independent reference architectures are labelled separately; internal employer and client details stay private.
             </p>
           </div>
           <div className="pf-spectrum">
@@ -534,7 +534,7 @@ function LeadershipProfile() {
               <h1>Platform owner and engineering leader for complex systems and AI transformation.</h1>
             </div>
             <div>
-              <p>As Global Head of Digital Engineering, I own the shared commerce platform behind three brand launches and lead a 26-person organisation across six countries from Switzerland. I also run an AI-DLC workflow, in which specialist AI agents develop and test and people approve production releases.</p>
+              <p>As Global Head of Digital Engineering at Breitling, I own the shared commerce platform behind the Breitling, Gallet and Universal Genève launches and lead a 26-person organisation across six countries from Switzerland. I also run an AI-DLC workflow, in which specialist AI agents develop and test and people approve production releases.</p>
               <div className="pf-profile-actions">
                 <a className="pf-button pf-button--primary" href={`mailto:${EMAIL}?subject=Engineering%20leadership%20role%20or%20contract`}>Discuss a role or contract <Arrow diagonal /></a>
                 <a className="pf-button" href={linkedinProfile} target="_blank" rel="noopener noreferrer">View LinkedIn profile <Arrow diagonal /></a>
@@ -591,6 +591,11 @@ function LeadershipProfile() {
               <div>
                 <h3>{cloudflareWork.title}</h3><p>{cloudflareWork.detail}</p>
                 <RouteLink className="pf-text-link" to={cloudflareWork.link}>{cloudflareWork.cta} <Arrow /></RouteLink>
+                <div className="pf-talk">
+                  <p>{cloudflareWork.talk.event}</p>
+                  <strong>{cloudflareWork.talk.title}</strong>
+                  <RouteLink className="pf-text-link" to={cloudflareWork.talk.link}>{cloudflareWork.talk.cta} <Arrow diagonal /></RouteLink>
+                </div>
               </div>
               <dl>
                 {cloudflareWork.products.map(({ label, detail }) => (
@@ -616,7 +621,14 @@ function LeadershipProfile() {
             {career.map((entry) => (
               <li key={`${entry.date}-${entry.role}`}>
                 <span>{entry.date}</span>
-                <div><h3>{entry.role}</h3><strong>{entry.company}</strong><p>{entry.detail}</p></div>
+                <div>
+                  <h3>{entry.role}</h3><strong>{entry.company}</strong><p>{entry.detail}</p>
+                  {entry.brands ? (
+                    <p className="pf-brand-links">Brands on the platform: {entry.brands.map(({ name, link }, index) => (
+                      <Fragment key={name}>{index > 0 ? ', ' : null}<a href={link} target="_blank" rel="noopener noreferrer">{name}</a></Fragment>
+                    ))}</p>
+                  ) : null}
+                </div>
               </li>
             ))}
           </ol>
