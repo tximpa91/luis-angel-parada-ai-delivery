@@ -56,6 +56,31 @@ Wrangler uses a self-signed certificate for this local HTTPS preview. Production
 Cloudflare TLS. The deployment-toolchain image uses Debian rather than Alpine because the
 local Worker engine requires glibc; this does not change the production site's runtime.
 
+## MCP server
+
+`https://luisangelparada.com/mcp` is a public, read-only [Model Context Protocol](https://modelcontextprotocol.io)
+server, so an AI assistant can answer questions about the portfolio from its own pages. It needs no
+sign-in, stores nothing and calls no other service or model.
+
+| Tool | Returns |
+| --- | --- |
+| `get_profile` | Current role, leadership scope, experience, skills, availability and contact link |
+| `search_portfolio` | Up to five page sections matching a query, with their URLs |
+| `read_page` | One full indexable page as Markdown |
+
+Add it to Claude Code, or paste the URL as a custom connector in another assistant:
+
+```bash
+claude mcp add --transport http luis-parada https://luisangelparada.com/mcp
+```
+
+`worker/mcp.js` serves it from the existing Worker with the official SDK. It is stateless, supports
+the 2026-07-28 protocol and older clients, and reads `src/data/`, `src/seo.js` and the generated
+Markdown, so content changes need no separate update. `/card` stays out because it is `noindex`.
+Clients can discover the server through `/.well-known/ai-catalog.json` and `/mcp/server-card`.
+Increase `serverInfo.version` when the tools change. The Nginx preview does not serve these paths;
+use the Wrangler preview above.
+
 ## Architecture
 
 ```text
@@ -145,6 +170,7 @@ workflow above only when domain infrastructure reconciliation is intentionally r
 - `design/portfolio-concepts/`: accepted visual direction and responsive references
 - `nginx/default.conf`: SPA routing, health check, caching, and security headers
 - `worker/index.js`: canonical hostname redirect and static asset routing
+- `worker/mcp.js`: public read-only MCP server and its discovery documents
 - `infra/terraform/`: zone verification and Worker Custom Domains
 - `wrangler.jsonc`: Cloudflare Worker Static Assets configuration
 - `Dockerfile`: production client image
