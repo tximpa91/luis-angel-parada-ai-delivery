@@ -63,7 +63,7 @@ export const projects = [
     link: 'https://careers.luisangelparada.com/demo',
     external: true,
     cta: 'Try the live demo',
-    image: '/assets/career-finder.png',
+    image: '/assets/career-finder-v2.png',
     imageWidth: 1774,
     imageHeight: 887,
     tone: 'dark',
