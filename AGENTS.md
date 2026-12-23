@@ -42,6 +42,7 @@
 - Education (confirmed by Luis on 22 November 2026): M.Sc. Software Engineering and
   B.Sc. Computer Science.
 - Career Finder and this site's MCP server are his own products on Cloudflare Workers.
+  Career Finder is free with open sign-up (since December 2026), no longer invite-only.
 - Do not invent other savings, performance gains, delivery percentages or endorsements.
 
 ## Architecture and important files

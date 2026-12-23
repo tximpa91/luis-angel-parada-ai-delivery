@@ -13,7 +13,7 @@ const careerFinderApp = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web',
   description:
-    'An invite-only AI job-search board built and operated by Luis Parada on Cloudflare Workers and D1. It searches public employer boards for each profile, uses Claude for fit estimates and deep research, and never applies on the user\'s behalf.',
+    'A free AI job-search board with open sign-up, built and operated by Luis Parada on Cloudflare Workers and D1. It searches public employer boards for each profile, uses Claude for fit estimates and deep research, and never applies on the user\'s behalf.',
   creator: { '@id': PERSON_ID },
 }
 
@@ -99,7 +99,7 @@ export const routeSeo = {
     abstract: 'A first-hand engineering leadership case study of three brands launched with the same engineering team, explaining Luis Parada’s shared frontend and backend architecture, asynchronous execution, data ownership and operational responsibilities.',
     backstory: 'A first-hand account of architecture decisions, delivery responsibilities and operational ownership. It describes the platform in general terms and leaves out internal implementation detail.',
     about: ['Multibrand architecture', 'Distributed systems', 'Azure Service Bus', 'Background workers', 'Platform engineering', 'Continuous delivery'],
-    dateModified: professionalProfile.dateModified,
+    dateModified: '2026-12-22T20:45:35Z',
   },
   '/work/applied-ai-product-discovery': {
     title: 'LangGraph & RAG Reference Architecture | Luis Parada',
@@ -118,7 +118,7 @@ export const routeSeo = {
     backstory: 'An original personal reference architecture by Luis Parada. It is supported by public product documentation and has not been commissioned or deployed for an employer or client.',
     about: ['LangGraph', 'Retrieval-augmented generation', 'Amazon Bedrock', 'AI evaluation', 'AI guardrails'],
     citations: productDiscoveryReferences,
-    dateModified: professionalProfile.dateModified,
+    dateModified: '2026-12-22T20:45:35Z',
   },
 }
 

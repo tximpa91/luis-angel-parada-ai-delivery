@@ -59,11 +59,11 @@ export const projects = [
   {
     title: 'Career Finder: AI Job Search',
     description:
-      'A live, invite-only job board I built and run on Cloudflare: it searches public employer boards for each profile twice a day, uses Claude for fit estimates and deep research, and keeps a private shortlist.',
+      'A free job board with open sign-up that I built and run on Cloudflare. It searches public employer boards for each profile twice a day, uses Claude for fit estimates and deep research, and keeps a private shortlist.',
     link: 'https://careers.luisangelparada.com/demo',
     external: true,
     cta: 'Try the live demo',
-    image: '/assets/career-finder.png',
+    image: '/assets/career-finder-v2.png',
     imageWidth: 1774,
     imageHeight: 887,
     tone: 'dark',
@@ -159,7 +159,7 @@ export const liveProducts = [
   {
     title: 'Career Finder',
     detail:
-      'A live, invite-only AI job board I built and run on Cloudflare Workers, D1 and Workflows. It searches public employer boards twice a day and uses Claude for fit estimates and deep research.',
+      'A free AI job board with open sign-up that I built and run on Cloudflare Workers, D1 and Workflows. It searches public employer boards twice a day and uses Claude for fit estimates and deep research.',
     link: 'https://careers.luisangelparada.com/demo',
     cta: 'Try the live demo',
   },
