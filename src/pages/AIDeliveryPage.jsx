@@ -458,7 +458,7 @@ function ProofPack() {
         <div><span>Agents in the cloud</span><p>Alongside the delivery workflow, I have agents running in the cloud for security findings in code, payments health, platform health and security on edge traffic.</p></div>
       </div>
       <div className="proof-source reveal">
-        <div><span>Live AI product</span><p>I built and run Career Finder, an invite-only job board that uses Claude for fit estimates and deep research. It is a personal product, separate from the organisation’s AI-DLC workflow.</p></div>
+        <div><span>Live AI product</span><p>I built and run Career Finder, a free job board with open sign-up that uses Claude for fit estimates and deep research. It is a personal product, separate from the organisation’s AI-DLC workflow.</p></div>
         <a href="https://careers.luisangelparada.com/demo">Try the live demo <Arrow /></a>
       </div>
       <div className="proof-source reveal">

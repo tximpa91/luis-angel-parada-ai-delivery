@@ -87,6 +87,14 @@ test('read_page returns every indexable page and nothing else', async () => {
   }
 })
 
+test('Career Finder is not described as invite-only', async () => {
+  for (const file of ['index.html', 'leadership-profile/index.html', 'ai-delivery/index.html', 'llms.txt']) {
+    const text = await readFile(resolve(import.meta.dirname, '../dist', file), 'utf8')
+    assert.match(text, /Career Finder/, file)
+    assert.doesNotMatch(text, /invite-only/i, file)
+  }
+})
+
 test('case studies do not name the employer', async () => {
   for (const path of indexableRoutes.filter((route) => route.startsWith('/work/'))) {
     const html = await readFile(resolve(import.meta.dirname, '../dist', `.${path}`, 'index.html'), 'utf8')
