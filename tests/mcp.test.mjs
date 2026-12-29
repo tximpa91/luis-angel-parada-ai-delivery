@@ -95,6 +95,17 @@ test('Career Finder is not described as invite-only', async () => {
   }
 })
 
+test('the software factory is never called AI-DLC', async () => {
+  const pages = [...Object.keys(routeSeo).map((route) => `.${route}/index.html`), 'llms.txt']
+  for (const page of pages) {
+    const text = await readFile(resolve(import.meta.dirname, '../dist', page), 'utf8')
+    // The AWS methodology keeps its own name where it is cited.
+    assert.doesNotMatch(text.replaceAll('AWS AI-DLC methodology', ''), /AI-DLC/i, page)
+  }
+  const factoryPage = await readFile(resolve(import.meta.dirname, '../dist/ai-delivery/index.html'), 'utf8')
+  assert.match(factoryPage, /L3 software factory/)
+})
+
 test('case studies do not name the employer', async () => {
   for (const path of indexableRoutes.filter((route) => route.startsWith('/work/'))) {
     const html = await readFile(resolve(import.meta.dirname, '../dist', `.${path}`, 'index.html'), 'utf8')

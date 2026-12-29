@@ -20,7 +20,7 @@ function TransformationJourney() {
           </li>
         ))}
       </ol>
-      <p className="ai-transformation-journey-status"><strong>Experience to build on</strong>My operating L3 AI-DLC workflow supports production releases with human approval. I bring that experience to defining the transformation path for your team and systems, with L4 implementation underway.</p>
+      <p className="ai-transformation-journey-status"><strong>Experience to build on</strong>My operating L3 software factory supports production releases with human approval. I bring that experience to defining the transformation path for your team and systems, with L4 implementation underway.</p>
     </section>
   )
 }

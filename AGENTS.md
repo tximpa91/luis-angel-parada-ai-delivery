@@ -21,9 +21,11 @@
 - Platform result: three brands launched with the same engineering team, using a
   shared frontend and backend architecture. The platform spans 40 transactional
   markets.
-- AI delivery: an operating L3 AI-DLC workflow spans specialist-agent development,
+- AI delivery: an operating L3 software factory spans specialist-agent development,
   testing and independent validation through production releases with human
-  approval. L4 implementation is underway, not a completed autonomous factory.
+  approval. L4 implementation is underway, so do not call the factory autonomous.
+- Luis's name for it is "software factory" (confirmed 29 December 2026). Do not call
+  it AI-DLC; use that term only for the AWS methodology linked as a reference.
 - The AI product-discovery reference architecture is independent and conceptual;
   it was not commissioned or deployed for an employer or client.
 - Beyond Pricing and the concurrent Cogniflare engagement ended in April 2024.

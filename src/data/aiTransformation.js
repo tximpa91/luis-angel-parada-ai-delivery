@@ -18,9 +18,9 @@ export const transformationJourney = [
     decision: 'Move from general-purpose assistance to area-specific agent responsibilities within the development process.',
   },
   {
-    title: 'Automate delivery through AI-DLC.',
+    title: 'Automate delivery through a software factory.',
     focus: 'L3 operating · L4 underway',
-    detail: 'I established an L3 AI-DLC workflow spanning specialist-agent development, testing and independent validation through to production releases with human approval. L4 implementation is underway.',
+    detail: 'I established an L3 software factory spanning specialist-agent development, testing and independent validation through to production releases with human approval. L4 implementation is underway.',
     decision: 'Bring specialist agent work into an operating delivery workflow, then build the next layer of automation on that foundation.',
   },
 ]
@@ -68,7 +68,7 @@ export const maturityStages = [
     controls: 'Constrain autonomy by risk, permissions and proven verification. Keep stop conditions, rollback and human ownership of intent, exceptions and risk acceptance.',
     evidence: 'A defined class of low-risk work repeatedly meets acceptance and recovery criteria within a monitored, revocable automation boundary.',
     metrics: 'Accepted business outcomes · cost per outcome · failure and recovery burden',
-    caution: 'This is an implementation direction, not a claim of an autonomous software factory already delivered. High-risk financial, security or regulatory decisions do not automatically become autonomous.',
+    caution: 'This is the direction of my current work. My software factory operates at L3, with people approving production releases, and does not run autonomously. High-risk financial, security or regulatory decisions do not automatically become autonomous.',
   },
 ]
 
