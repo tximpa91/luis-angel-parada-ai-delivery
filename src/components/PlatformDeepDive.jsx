@@ -89,7 +89,7 @@ export default function PlatformDeepDive() {
           My approach is to turn brand onboarding into explicit contracts and release responsibilities. Reuse should reduce repeated decisions, while preserving the checks each brand needs.
         </SectionHeading>
         <ol>{brandOnboarding.map((step, index) => <li key={step.title}><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{step.title}</h3><p>{step.detail}</p></div></li>)}</ol>
-        <aside className="pf-platform-note"><strong>Where this meets applied AI</strong><p>Clear contracts, context, review boundaries and verification make AI-assisted engineering more useful on complex systems. My AI-DLC work connects that engineering foundation to governed delivery; it is separate from the non-deployed product-discovery reference architecture.</p></aside>
+        <aside className="pf-platform-note"><strong>Where this meets applied AI</strong><p>Clear contracts, context, review boundaries and verification make AI-assisted engineering more useful on complex systems. My software factory connects that engineering foundation to governed delivery; it is separate from the non-deployed product-discovery reference architecture.</p></aside>
       </section>
     </div>
   )

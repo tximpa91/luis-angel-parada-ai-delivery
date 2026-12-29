@@ -37,7 +37,7 @@ export const projects = [
   },
   {
     title: 'AI Engineering Transformation',
-    description: 'I run AI-DLC, a delivery workflow in which specialist agents develop and test, and people approve production releases. It connects team practices, reusable skills and shared context.',
+    description: 'I run a software factory in which specialist agents develop and test, and people approve production releases. It connects team practices, reusable skills and shared context.',
     link: '/ai-delivery',
     cta: 'Explore the transformation I can lead',
     image: '/assets/ai-delivery-system.webp',
@@ -115,7 +115,7 @@ export const spectrum = [
   },
   {
     title: 'Applied AI',
-    detail: 'RAG, agents, Bedrock, LangChain, LangGraph, AI-DLC, evaluation, guardrails',
+    detail: 'RAG, agents, Bedrock, LangChain, LangGraph, software factories, evaluation, guardrails',
   },
   {
     title: 'Platforms',

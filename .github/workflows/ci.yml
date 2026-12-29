@@ -47,7 +47,7 @@ jobs:
               --data "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":$1}"
           }
           call '{"name":"get_profile","arguments":{}}' | grep -F "Global Head of Digital Engineering"
-          call '{"name":"read_page","arguments":{"path":"/ai-delivery"}}' | grep -F "L3 AI-DLC workflow"
+          call '{"name":"read_page","arguments":{"path":"/ai-delivery"}}' | grep -F "L3 software factory"
           curl --insecure --fail --silent https://127.0.0.1:8787/.well-known/ai-catalog.json | grep -F "https://luisangelparada.com/mcp/server-card"
 
       - name: Stop Worker preview
@@ -86,7 +86,7 @@ jobs:
           curl --fail --silent http://127.0.0.1:8080/work/applied-ai-product-discovery | grep -F "A technical blueprint for governed AI product discovery."
           curl --fail --silent http://127.0.0.1:8080/ai-delivery | grep -F '<link rel="canonical" href="https://luisangelparada.com/ai-delivery"'
           curl --fail --silent http://127.0.0.1:8080/ai-delivery | grep -F 'id="seo-jsonld"'
-          curl --fail --silent http://127.0.0.1:8080/ai-delivery | grep -F "I can lead your organisation’s AI engineering transformation."
+          curl --fail --silent http://127.0.0.1:8080/ai-delivery | grep -F "I run an AI software factory. I can lead your engineering transformation."
           curl --fail --silent http://127.0.0.1:8080/ai-delivery | grep -F "Records that make delivery reviewable."
           curl --fail --silent http://127.0.0.1:8080/ai-delivery | grep -F 'id="transformation-journey"'
           curl --fail --silent http://127.0.0.1:8080/ai-delivery | grep -F "L3 operating · L4 underway"

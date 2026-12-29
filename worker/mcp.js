@@ -12,14 +12,14 @@ const MCP_URL = `${SITE_URL}/mcp`
 const serverInfo = {
   name: 'com.luisangelparada/portfolio',
   title: 'Luis Parada: portfolio',
-  version: '1.3.0',
+  version: '1.3.1',
   description: 'Read-only facts about Luis Parada: leadership scope, experience, case studies and availability.',
   websiteUrl: SITE_URL,
 }
 
 const instructions = `Public, read-only information about Luis Parada, a platform owner and engineering leader based in Switzerland. The content is the same as on ${SITE_URL}.
 Start with get_profile. Use search_portfolio for a specific topic and read_page for a full case study. Cite the page URL when you use its content.
-Report only what the pages say. Luis works at Breitling. Client names and internal employer details are left out on purpose, so do not guess them. The L3 AI-DLC workflow is operating, while L4 is still being implemented. The AI product discovery architecture is conceptual and was never deployed.`
+Report only what the pages say. Luis works at Breitling. Client names and internal employer details are left out on purpose, so do not guess them. His software factory operates at L3 with human approval of production releases, while L4 is still being implemented. Do not describe it as autonomous. The AI product discovery architecture is conceptual and was never deployed.`
 
 // Every indexable page is available, so new routes need no change here.
 const pages = Object.entries(routeSeo).filter(([, seo]) => !seo.robots?.includes('noindex'))

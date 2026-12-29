@@ -68,11 +68,11 @@ const challenges = [
 
 const deliveryAnswers = [
   {
-    question: 'What is AI-DLC?',
-    answer: 'AI-DLC is a human-led operating model for using AI across software delivery. It separates implementation from independent validation and keeps deployment authority, audit evidence and risk acceptance with accountable people.',
+    question: 'What is a software factory?',
+    answer: 'A software factory is a human-led operating model in which specialist AI agents develop and test software. It separates implementation from independent validation and keeps deployment authority, audit evidence and risk acceptance with accountable people.',
   },
   {
-    question: 'How is AI-DLC different from a traditional SDLC?',
+    question: 'How is a software factory different from a traditional SDLC?',
     answer: 'It extends the existing SDLC with governed AI context, generated-change provenance, model and prompt evaluation, independent validation and explicit decision gates. The engineering lifecycle remains; the controls expand for AI-assisted work.',
   },
   {
@@ -80,7 +80,7 @@ const deliveryAnswers = [
     answer: 'People define intent and risk boundaries, approve the plan, review independent validation evidence and authorize release. Agents can execute bounded work, but they do not approve their own output or make the final GO / NO-GO decision.',
   },
   {
-    question: 'What delivery evidence does AI-DLC produce?',
+    question: 'What delivery evidence does a software factory produce?',
     answer: 'Each change should connect the requirement, implementation, tests, evaluations, security results, reviewer verdict, deployment result and rollback path. That evidence makes speed auditable rather than anecdotal.',
   },
   {
@@ -204,9 +204,9 @@ function Hero() {
           <span aria-current="page">AI Engineering Transformation</span>
         </nav>
         <p className="role-line">Head / Director of Engineering · Applied AI Leadership</p>
-        <h1>I can lead your organisation’s AI engineering transformation.</h1>
+        <h1>I run an AI software factory. I can lead your engineering transformation.</h1>
         <p className="hero-lede">
-          I help engineering organisations turn AI adoption into a dependable way of delivering software. I bring the leadership to change team practices, the technical depth to connect agents with complex platforms, and experience taking a governed AI-DLC workflow through to production releases with human approval.
+          I help engineering organisations turn AI adoption into a dependable way of delivering software. I bring the leadership to change team practices, the technical depth to connect agents with complex platforms, and experience running a governed software factory that supports production releases with human approval.
         </p>
         <div className="article-meta" aria-label="Article details">
           <span>By Luis Parada</span>
@@ -240,7 +240,7 @@ function EvidenceBasis() {
       items={[
         ['Engineering challenge', 'Turn individual AI use into a repeatable delivery practice across teams and complex platforms.'],
         ['My leadership decisions', 'Discover useful work, build reusable skills, define MCP context needs and establish specialist agents for backend and platform development.'],
-        ['Experience I bring', 'An operating L3 AI-DLC workflow spanning specialist-agent development, testing and independent validation through to production releases with human approval. L4 implementation is underway.'],
+        ['Experience I bring', 'An operating L3 software factory spanning specialist-agent development, testing and independent validation through to production releases with human approval. L4 implementation is underway.'],
         ['What you can hire me to lead', 'AI engineering leadership or a transformation contract connecting team adoption, system context, specialist agents and governed delivery.'],
       ]}
     />
@@ -290,7 +290,7 @@ function DeliveryModel() {
     <section className="delivery section" id="delivery-model">
       <div className="delivery-heading reveal">
         <p className="section-number">04 / Delivery roadmap</p>
-        <h2>A practical path from assisted coding to <em>governed delivery.</em></h2>
+        <h2>A practical path from assisted coding to a <em>software factory.</em></h2>
         <p>
           A focused path to real outcomes, with clear separation of agent execution and human
           judgment at every stage.
@@ -458,7 +458,7 @@ function ProofPack() {
         <div><span>Agents in the cloud</span><p>Alongside the delivery workflow, I have agents running in the cloud for security findings in code, payments health, platform health and security on edge traffic.</p></div>
       </div>
       <div className="proof-source reveal">
-        <div><span>Live AI product</span><p>I built and run Career Finder, a free job board with open sign-up that uses Claude for fit estimates and deep research. It is a personal product, separate from the organisation’s AI-DLC workflow.</p></div>
+        <div><span>Live AI product</span><p>I built and run Career Finder, a free job board with open sign-up that uses Claude for fit estimates and deep research. It is a personal product, separate from the organisation’s software factory.</p></div>
         <a href="https://careers.luisangelparada.com/demo">Try the live demo <Arrow /></a>
       </div>
       <div className="proof-source reveal">

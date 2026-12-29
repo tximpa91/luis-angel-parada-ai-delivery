@@ -507,7 +507,7 @@ function LeadershipProfile() {
     },
     {
       title: 'Lead AI engineering transformation',
-      detail: 'I bring an operating L3 AI-DLC workflow through to production releases with human approval. I connect use-case discovery, reusable skills, MCP context, specialist development agents and team adoption to establish a repeatable engineering practice.',
+      detail: 'I run an L3 software factory that supports production releases with human approval. I connect use-case discovery, reusable skills, MCP context, specialist development agents and team adoption to establish a repeatable engineering practice.',
       link: '/ai-delivery#transformation',
       cta: 'Explore my transformation approach',
     },
@@ -534,7 +534,7 @@ function LeadershipProfile() {
               <h1>Platform owner and engineering leader for complex systems and AI transformation.</h1>
             </div>
             <div>
-              <p>As Global Head of Digital Engineering at Breitling, I own the shared commerce platform behind the Breitling, Gallet and Universal Genève launches and lead a 26-person organisation across six countries from Switzerland. I also run an AI-DLC workflow, in which specialist AI agents develop and test and people approve production releases.</p>
+              <p>As Global Head of Digital Engineering at Breitling, I own the shared commerce platform behind the Breitling, Gallet and Universal Genève launches and lead a 26-person organisation across six countries from Switzerland. I also run a software factory, in which specialist AI agents develop and test and people approve production releases.</p>
               <div className="pf-profile-actions">
                 <a className="pf-button pf-button--primary" href={`mailto:${EMAIL}?subject=Engineering%20leadership%20role%20or%20contract`}>Discuss a role or contract <Arrow diagonal /></a>
                 <a className="pf-button" href={linkedinProfile} target="_blank" rel="noopener noreferrer">View LinkedIn profile <Arrow diagonal /></a>
