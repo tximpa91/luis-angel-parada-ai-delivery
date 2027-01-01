@@ -13,6 +13,13 @@
   /* Sections that are dark in both themes. */
   --pf-panel: #090d14;
   --pf-on-ink: white;
+  /* A project picture is a print: the same mat for every one, and inside it the ground
+     the art was drawn for, light or dark. */
+  --pf-mat: #fbfbf8;
+  --pf-mat-line: #cfd4dc;
+  --pf-mat-shadow: 0 1px 0 rgb(9 13 20 / 0.06), 0 18px 40px -24px rgb(9 13 20 / 0.25);
+  --pf-print-light: #eff1f4;
+  --pf-print-dark: #0d131e;
   --pf-chrome: rgba(246, 246, 242, 0.96);
   --pf-chrome-line: rgba(9, 13, 20, 0.14);
   --pf-hover: rgba(19, 88, 255, 0.035);
@@ -44,24 +51,19 @@ body.portfolio-mode {
     --pf-accent: #7ea2ff;
     --pf-panel: #161d29;
     --pf-on-ink: #090d14;
+    --pf-mat: #161d29;
+    --pf-mat-line: #344055;
+    --pf-mat-shadow: none;
+    --pf-print-light: #dfe5ee;
     --pf-chrome: rgb(13 18 27 / 0.96);
     --pf-chrome-line: #2a3342;
     --pf-hover: rgb(126 162 255 / 0.08);
     color-scheme: dark;
   }
 
-  /* The illustrations are drawn for a light ground. */
-  [data-theme="dark"] .pf-project--light .pf-project-media,
+  /* The case-study illustrations are drawn for a light ground. */
   [data-theme="dark"] .pf-case-art { background: #dfe5ee; }
-  [data-theme="dark"] .pf-project--light .pf-project-media::before,
   [data-theme="dark"] .pf-shell .pf-case-art::before { border-color: #bcc6d4; }
-  /* A dark project is a band on the light page. On the dark page it would only be a
-     lighter slab that sticks out, so it lines up with the other rows instead. */
-  [data-theme="dark"] .pf-project--dark { margin-inline: 0; padding-inline: 0; border-color: var(--pf-line); background: none; color: inherit; }
-  [data-theme="dark"] .pf-project--dark .pf-project-copy { border-color: var(--pf-line); }
-  [data-theme="dark"] .pf-project--dark .pf-project-copy > p { color: var(--pf-ink-soft); }
-  [data-theme="dark"] .pf-project--dark .pf-project-media { background: var(--pf-paper-bright); }
-  [data-theme="dark"] .pf-project--dark .pf-project-media::before { border-color: var(--pf-line-dark); }
   /* The hero illustration sits on the page, so outline its near-black lines and dots. */
   [data-theme="dark"] .pf-hero-art img { filter: drop-shadow(0 0 .6px #dfe5ee) drop-shadow(0 0 .6px #dfe5ee); }
 
@@ -617,43 +619,86 @@ body.ai-mode {
   transition: transform 500ms cubic-bezier(.2,.8,.2,1);
 }
 
-.pf-project-media:hover img,
-.pf-project-media:focus-visible img { transform: scale(1.025); }
+/* Desktop only: the inverse of NATIVE_QUERY in NativeShell.jsx. Every picture is a
+   print in the same mat. Wide rows put the words beside the print; the other
+   projects share rows in pairs, with the print above the words. */
+@media (min-width: 1401px), (min-width: 1181px) and (pointer: fine), (min-width: 1181px) and (pointer: none) {
+  .pf-projects { --pf-print-gap: clamp(28px, 3vw, 48px); column-gap: var(--pf-print-gap); }
+  .pf-project {
+    position: relative;
+    grid-template-columns: minmax(300px, 0.68fr) minmax(0, 1.32fr);
+    column-gap: var(--pf-print-gap);
+    padding-block: clamp(32px, 3vw, 44px);
+  }
+  .pf-project:last-child { border-bottom: 0; }
+  .pf-project-copy { padding: 0; border: 0; }
+  .pf-project-copy h3 { text-wrap: balance; }
+  .pf-project-copy > p { text-wrap: pretty; }
 
-.pf-project--dark {
-  margin-inline: calc(var(--pf-gutter) * -1);
-  padding-inline: var(--pf-gutter);
-  border-color: var(--pf-line-dark);
-  background: var(--pf-panel);
-  color: white;
+  /* The whole card is the target. */
+  .pf-project-link { min-height: 44px; margin-top: 0; transition: color 200ms ease-out; }
+  .pf-project-link::after { position: absolute; inset: 0; content: ''; }
+  .pf-project-link .pf-arrow { transition: transform 300ms cubic-bezier(.2,.8,.2,1); }
+
+  .pf-project-media {
+    display: block;
+    align-self: start;
+    min-height: 0;
+    padding: clamp(12px, 1vw, 16px);
+    overflow: visible;
+    outline: 1px solid var(--pf-mat-line);
+    outline-offset: -1px;
+    background: var(--pf-mat);
+    box-shadow: var(--pf-mat-shadow);
+    transition: transform 400ms cubic-bezier(.2,.8,.2,1), outline-color 200ms ease-out;
+  }
+  .pf-project-media::before { display: none; }
+  .pf-project-media img {
+    position: static;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    margin: 0;
+    padding: 4% 5%;
+    background: var(--pf-print-light);
+    transition: none;
+  }
+  .pf-project--dark .pf-project-media img { background: var(--pf-print-dark); }
+  /* A screenshot fills its print; an illustration floats inside it. Two to one is
+     the shape of the screenshots, so none is cropped. */
+  .pf-project-media--shot img { padding: 0; object-fit: cover; object-position: 0 0; }
+  .pf-project-media--trim img { padding: 2% 8%; object-fit: cover; }
+  /* A light screenshot is whiter than the light ground beside it. */
+  [data-theme="dark"] .pf-project--light .pf-project-media--shot img { filter: brightness(.93); }
+
+  .pf-project:hover .pf-project-link { color: var(--pf-accent); }
+  .pf-project:hover .pf-project-media,
+  .pf-project:focus-within .pf-project-media { outline-color: var(--pf-accent); }
+  .pf-project:hover .pf-project-media { transform: translateY(-4px); }
+  .pf-project:hover .pf-arrow { transform: translateX(4px); }
+  .pf-project:hover .pf-project-link[target="_blank"] .pf-arrow { transform: translate(3px, -3px); }
+
+  /* A pair shares its rows, so titles, text and links line up across the two cards. */
+  .pf-project--pair { grid-column: auto; grid-row: span 4; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; border-bottom: 0; }
+  .pf-project--pair .pf-project-media { grid-row: 1; }
+  .pf-project--pair .pf-project-copy { display: grid; grid-row: 2 / span 3; grid-template-rows: subgrid; padding-top: 22px; }
+  .pf-project--pair h3 { max-width: none; margin-bottom: 12px; font-size: clamp(30px, 2.4vw, 40px); }
+  .pf-project--pair .pf-project-copy > p { max-width: 56ch; margin-bottom: 16px; }
+  .pf-project--pair .pf-project-link { align-self: start; }
+  /* One rule under each pair, drawn from the left card across the gap. The section's
+     own divider follows the last pair. */
+  .pf-project--pair:nth-child(odd)::after { position: absolute; bottom: 0; left: 0; width: calc(200% + var(--pf-print-gap)); height: 1px; background: var(--pf-line); content: ''; }
+  .pf-project--pair:nth-child(odd):nth-last-child(-n + 2)::after { display: none; }
 }
 
-.pf-project--dark .pf-project-copy { border-color: var(--pf-line-dark); }
-.pf-project--dark .pf-project-copy > p { color: #bdc5d0; }
-.pf-project--dark .pf-project-media { background: #0d131e; }
-.pf-project--dark .pf-project-media::before { border-color: var(--pf-line-dark); }
-
-/* Desktop only: the inverse of NATIVE_QUERY in NativeShell.jsx. */
-@media (min-width: 1401px), (min-width: 1181px) and (pointer: fine), (min-width: 1181px) and (pointer: none) {
-  .pf-project:nth-child(n + 3) { display: flex; grid-column: auto; margin: 0; padding: 0; flex-direction: column-reverse; justify-content: flex-end; }
-  .pf-project:nth-child(n + 3) .pf-project-copy { padding: 28px 32px 32px; border: 0; flex: 1; }
-  .pf-project:nth-child(odd) .pf-project-copy { padding-left: 0; }
-  /* With no band behind the right card, a rule divides the pair. */
-  [data-theme="dark"] .pf-project:nth-child(even):nth-child(n + 3) .pf-project-copy { border-left: 1px solid var(--pf-line); }
-  .pf-project:nth-child(n + 3) h3 { font-size: clamp(30px, 2.4vw, 40px); }
-  .pf-project:nth-child(n + 3) .pf-project-media { min-height: 300px; }
-  /* A screenshot fills the frame, cropped from the top; an illustration floats inside it. */
-  .pf-project-media--shot::before { z-index: 2; }
-  .pf-project-media--shot img,
-  .pf-project-media--shot:hover img,
-  .pf-project-media--shot:focus-visible img {
-    inset: 28px;
-    width: calc(100% - 56px);
-    height: calc(100% - 56px);
-    object-fit: cover;
-    object-position: 0 0;
-    transform: none;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .pf-project-link .pf-arrow,
+  .pf-project-media { transition: none; }
+  .pf-project:hover .pf-project-media,
+  .pf-project:hover .pf-arrow,
+  .pf-project:hover .pf-project-link[target="_blank"] .pf-arrow { transform: none; }
 }
 
 .pf-career { border-top: 1px solid var(--pf-line); }
@@ -1066,6 +1111,9 @@ body.ai-mode {
   outline-offset: 4px;
 }
 
+/* Focus lands here after a route change, for screen readers only. */
+h1[tabindex="-1"]:focus { outline: none; }
+
 @media (max-width: 1180px) {
   .pf-header { grid-template-columns: 1fr auto auto; }
   .pf-menu { display: block; }
@@ -1159,12 +1207,10 @@ body.ai-mode {
   .pf-section-heading h2,
   .pf-about-lead h2 { font-size: clamp(50px, 13vw, 68px); }
   .pf-projects { margin-top: 56px; }
-  .pf-project, .pf-project--dark { grid-template-columns: 1fr; min-height: 0; }
+  .pf-project { grid-template-columns: 1fr; min-height: 0; }
   .pf-project-copy { padding: 30px 0; border-right: 0; border-bottom: 1px solid var(--pf-line); }
   .pf-project-media { min-height: 380px; }
   .pf-project-media::before { inset: 20px; }
-  .pf-project--dark { margin-inline: -20px; padding-inline: 20px; }
-  .pf-project--dark .pf-project-copy { border-color: var(--pf-line-dark); }
 
 
   .pf-about { grid-template-columns: 1fr; gap: 28px; }
