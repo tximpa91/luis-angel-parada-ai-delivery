@@ -535,7 +535,7 @@ body.ai-mode {
   line-height: 1.55;
 }
 
-/* The platform and AI work get a full row; projects three and four share one. */
+/* The platform and AI work get a full row; the later projects share rows in pairs. */
 .pf-projects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -628,11 +628,11 @@ body.ai-mode {
 
 /* Desktop only: the inverse of NATIVE_QUERY in NativeShell.jsx. */
 @media (min-width: 1401px), (min-width: 1181px) and (pointer: fine), (min-width: 1181px) and (pointer: none) {
-  .pf-project:nth-child(n + 3):nth-child(-n + 4) { display: flex; grid-column: auto; margin: 0; padding: 0; flex-direction: column-reverse; justify-content: flex-end; }
-  .pf-project:nth-child(n + 3):nth-child(-n + 4) .pf-project-copy { padding: 28px 32px 32px; border: 0; flex: 1; }
-  .pf-project:nth-child(3) .pf-project-copy { padding-left: 0; }
-  .pf-project:nth-child(n + 3):nth-child(-n + 4) h3 { font-size: clamp(30px, 2.4vw, 40px); }
-  .pf-project:nth-child(n + 3):nth-child(-n + 4) .pf-project-media { min-height: 300px; }
+  .pf-project:nth-child(n + 3) { display: flex; grid-column: auto; margin: 0; padding: 0; flex-direction: column-reverse; justify-content: flex-end; }
+  .pf-project:nth-child(n + 3) .pf-project-copy { padding: 28px 32px 32px; border: 0; flex: 1; }
+  .pf-project:nth-child(odd) .pf-project-copy { padding-left: 0; }
+  .pf-project:nth-child(n + 3) h3 { font-size: clamp(30px, 2.4vw, 40px); }
+  .pf-project:nth-child(n + 3) .pf-project-media { min-height: 300px; }
 }
 
 .pf-career { border-top: 1px solid var(--pf-line); }

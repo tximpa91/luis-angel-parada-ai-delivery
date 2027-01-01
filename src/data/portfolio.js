@@ -80,6 +80,18 @@ export const projects = [
     imageHeight: 887,
     tone: 'light',
   },
+  {
+    title: 'pq-triage: Post-Quantum Triage',
+    description:
+      'An open-source tool I built in Rust. It reads a codebase and sorts its cryptography into three groups: change now, plan for later and leave alone. It also checks live TLS and comes as a skill for coding agents.',
+    link: 'https://github.com/tximpa91/pq-triage',
+    external: true,
+    cta: 'See it on GitHub',
+    image: '/assets/pq-triage.webp',
+    imageWidth: 1774,
+    imageHeight: 887,
+    tone: 'dark',
+  },
 ]
 
 export const career = [
@@ -181,6 +193,13 @@ export const liveProducts = [
       'A public register of confirmed cyberattacks on organisations in Switzerland. It runs on Cloudflare Workers and D1. A daily job uses Workers AI to look for new incidents, and nothing is published without my approval.',
     link: 'https://swiss-cyber.luisangelparada.com/',
     cta: 'Open the map',
+  },
+  {
+    title: 'pq-triage',
+    detail:
+      'An open-source Rust tool that sorts post-quantum findings into change now, plan for later and leave alone. It reads Python, JavaScript, TypeScript and Go, checks live TLS, and installs as a skill in Claude Code, Codex and other coding agents.',
+    link: 'https://github.com/tximpa91/pq-triage',
+    cta: 'See it on GitHub',
   },
   {
     title: 'An MCP server for this portfolio',

@@ -26,6 +26,18 @@ const swissCyberMap = {
   creator: { '@id': PERSON_ID },
 }
 
+const pqTriage = {
+  '@type': 'SoftwareSourceCode',
+  '@id': 'https://github.com/tximpa91/pq-triage#code',
+  name: 'pq-triage',
+  url: 'https://github.com/tximpa91/pq-triage',
+  codeRepository: 'https://github.com/tximpa91/pq-triage',
+  programmingLanguage: 'Rust',
+  license: 'https://opensource.org/license/mit',
+  description: 'An open-source command-line tool and agent skill by Luis Parada that sorts post-quantum cryptography findings into change now, plan for later and leave alone.',
+  author: { '@id': PERSON_ID },
+}
+
 export const routeSeo = {
   '/': {
     title: 'Luis Parada | Head of Engineering & AI | Switzerland',
@@ -287,6 +299,6 @@ export function getStructuredData(pathname) {
 
   return {
     '@context': 'https://schema.org',
-    '@graph': [person, website, page, ...(pathname === '/' ? [careerFinderApp, swissCyberMap] : []), ...(breadcrumb ? [breadcrumb] : [])],
+    '@graph': [person, website, page, ...(pathname === '/' ? [careerFinderApp, swissCyberMap, pqTriage] : []), ...(breadcrumb ? [breadcrumb] : [])],
   }
 }
