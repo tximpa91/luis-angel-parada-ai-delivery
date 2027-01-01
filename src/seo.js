@@ -17,6 +17,15 @@ const careerFinderApp = {
   creator: { '@id': PERSON_ID },
 }
 
+const swissCyberMap = {
+  '@type': 'WebSite',
+  '@id': 'https://swiss-cyber.luisangelparada.com/#website',
+  name: 'Swiss Cyber Incident Map',
+  url: 'https://swiss-cyber.luisangelparada.com/',
+  description: 'A public, source-backed register of confirmed cyberattacks on organisations in Switzerland, built and operated by Luis Parada.',
+  creator: { '@id': PERSON_ID },
+}
+
 export const routeSeo = {
   '/': {
     title: 'Luis Parada | Head of Engineering & AI | Switzerland',
@@ -278,6 +287,6 @@ export function getStructuredData(pathname) {
 
   return {
     '@context': 'https://schema.org',
-    '@graph': [person, website, page, ...(pathname === '/' ? [careerFinderApp] : []), ...(breadcrumb ? [breadcrumb] : [])],
+    '@graph': [person, website, page, ...(pathname === '/' ? [careerFinderApp, swissCyberMap] : []), ...(breadcrumb ? [breadcrumb] : [])],
   }
 }

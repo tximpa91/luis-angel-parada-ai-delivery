@@ -45,6 +45,8 @@
   B.Sc. Computer Science.
 - Career Finder and this site's MCP server are his own products on Cloudflare Workers.
   Career Finder is free with open sign-up (since December 2026), no longer invite-only.
+- Swiss Cyber Incident Map (https://swiss-cyber.luisangelparada.com) is his own public
+  project on Cloudflare Workers and D1 (since January 2027). New entries need his approval.
 - Do not invent other savings, performance gains, delivery percentages or endorsements.
 
 ## Architecture and important files

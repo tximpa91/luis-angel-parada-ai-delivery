@@ -68,6 +68,18 @@ export const projects = [
     imageHeight: 887,
     tone: 'dark',
   },
+  {
+    title: 'Swiss Cyber Incident Map',
+    description:
+      'A public register of confirmed cyberattacks on organisations in Switzerland, by canton, company and sector. I built it and run it on Cloudflare. Every entry links to its sources, and I approve each new one before it is published.',
+    link: 'https://swiss-cyber.luisangelparada.com/',
+    external: true,
+    cta: 'Open the map',
+    image: '/assets/swiss-cyber-incident-map.webp',
+    imageWidth: 1774,
+    imageHeight: 887,
+    tone: 'light',
+  },
 ]
 
 export const career = [
@@ -162,6 +174,13 @@ export const liveProducts = [
       'A free AI job board with open sign-up that I built and run on Cloudflare Workers, D1 and Workflows. It searches public employer boards twice a day and uses Claude for fit estimates and deep research.',
     link: 'https://careers.luisangelparada.com/demo',
     cta: 'Try the live demo',
+  },
+  {
+    title: 'Swiss Cyber Incident Map',
+    detail:
+      'A public register of confirmed cyberattacks on organisations in Switzerland. It runs on Cloudflare Workers and D1. A daily job uses Workers AI to look for new incidents, and nothing is published without my approval.',
+    link: 'https://swiss-cyber.luisangelparada.com/',
+    cta: 'Open the map',
   },
   {
     title: 'An MCP server for this portfolio',
