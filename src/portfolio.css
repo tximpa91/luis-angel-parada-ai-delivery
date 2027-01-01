@@ -55,6 +55,13 @@ body.portfolio-mode {
   [data-theme="dark"] .pf-case-art { background: #dfe5ee; }
   [data-theme="dark"] .pf-project--light .pf-project-media::before,
   [data-theme="dark"] .pf-shell .pf-case-art::before { border-color: #bcc6d4; }
+  /* A dark project is a band on the light page. On the dark page it would only be a
+     lighter slab that sticks out, so it lines up with the other rows instead. */
+  [data-theme="dark"] .pf-project--dark { margin-inline: 0; padding-inline: 0; border-color: var(--pf-line); background: none; color: inherit; }
+  [data-theme="dark"] .pf-project--dark .pf-project-copy { border-color: var(--pf-line); }
+  [data-theme="dark"] .pf-project--dark .pf-project-copy > p { color: var(--pf-ink-soft); }
+  [data-theme="dark"] .pf-project--dark .pf-project-media { background: var(--pf-paper-bright); }
+  [data-theme="dark"] .pf-project--dark .pf-project-media::before { border-color: var(--pf-line-dark); }
   /* The hero illustration sits on the page, so outline its near-black lines and dots. */
   [data-theme="dark"] .pf-hero-art img { filter: drop-shadow(0 0 .6px #dfe5ee) drop-shadow(0 0 .6px #dfe5ee); }
 
@@ -631,8 +638,22 @@ body.ai-mode {
   .pf-project:nth-child(n + 3) { display: flex; grid-column: auto; margin: 0; padding: 0; flex-direction: column-reverse; justify-content: flex-end; }
   .pf-project:nth-child(n + 3) .pf-project-copy { padding: 28px 32px 32px; border: 0; flex: 1; }
   .pf-project:nth-child(odd) .pf-project-copy { padding-left: 0; }
+  /* With no band behind the right card, a rule divides the pair. */
+  [data-theme="dark"] .pf-project:nth-child(even):nth-child(n + 3) .pf-project-copy { border-left: 1px solid var(--pf-line); }
   .pf-project:nth-child(n + 3) h3 { font-size: clamp(30px, 2.4vw, 40px); }
   .pf-project:nth-child(n + 3) .pf-project-media { min-height: 300px; }
+  /* A screenshot fills the frame, cropped from the top; an illustration floats inside it. */
+  .pf-project-media--shot::before { z-index: 2; }
+  .pf-project-media--shot img,
+  .pf-project-media--shot:hover img,
+  .pf-project-media--shot:focus-visible img {
+    inset: 28px;
+    width: calc(100% - 56px);
+    height: calc(100% - 56px);
+    object-fit: cover;
+    object-position: 0 0;
+    transform: none;
+  }
 }
 
 .pf-career { border-top: 1px solid var(--pf-line); }
