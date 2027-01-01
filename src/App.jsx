@@ -39,8 +39,20 @@ function showRoute(to) {
   window.history.pushState({}, '', to)
   flushSync(() => window.dispatchEvent(new PopStateEvent('popstate')))
   const { hash } = new URL(to, window.location.origin)
-  if (hash) document.querySelector(hash)?.scrollIntoView({ behavior: 'instant' })
-  else window.scrollTo({ top: 0, behavior: 'instant' })
+  if (hash) {
+    document.querySelector(hash)?.scrollIntoView({ behavior: 'instant' })
+    return
+  }
+  window.scrollTo({ top: 0, behavior: 'instant' })
+  focusPageHeading()
+}
+
+// A route change in the page moves no focus, so a screen reader would announce nothing.
+function focusPageHeading() {
+  const heading = document.querySelector('main h1')
+  if (!heading) return
+  heading.setAttribute('tabindex', '-1')
+  heading.focus({ preventScroll: true })
 }
 
 // Mounting replaces the prerendered page, which cancels the browser's own jump to
@@ -254,28 +266,38 @@ function PortfolioHome() {
             </div>
           </div>
           <div className="pf-projects">
-            {projects.map((project) => (
-              <article className={`pf-project pf-project--${project.tone}`} key={project.title}>
-                <div className="pf-project-copy">
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  <RouteLink className="pf-project-link" to={project.link}>
-                    {project.cta} <Arrow diagonal />
-                  </RouteLink>
-                </div>
-                <RouteLink className={`pf-project-media${project.screenshot ? ' pf-project-media--shot' : ''}`} to={project.link} aria-label={`${project.cta}: ${project.title}`}>
-                  <img
-                    src={project.image}
-                    data-case-art={project.link}
-                    alt=""
-                    width={project.imageWidth}
-                    height={project.imageHeight}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </RouteLink>
-              </article>
-            ))}
+            {projects.map((project, index) => {
+              // The first two projects get a wide row, and so does a last one left without a partner.
+              const wide = index < 2 || (index === projects.length - 1 && index % 2 === 0)
+              const media = `pf-project-media${project.screenshot ? ' pf-project-media--shot' : ''}${project.trim ? ' pf-project-media--trim' : ''}`
+              return (
+                <article className={`pf-project pf-project--${project.tone}${wide ? '' : ' pf-project--pair'}`} key={project.title}>
+                  <div className="pf-project-copy">
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                    {/* The one link of the card: CSS stretches it over the whole card. */}
+                    <RouteLink
+                      className="pf-project-link"
+                      to={project.link}
+                      aria-label={`${project.cta}: ${project.title}${project.external ? ' (opens in a new tab)' : ''}`}
+                    >
+                      {project.cta} <Arrow diagonal={Boolean(project.external)} />
+                    </RouteLink>
+                  </div>
+                  <div className={media}>
+                    <img
+                      src={project.image}
+                      data-case-art={project.link}
+                      alt=""
+                      width={project.imageWidth}
+                      height={project.imageHeight}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </article>
+              )
+            })}
           </div>
         </section>
 

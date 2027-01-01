@@ -44,6 +44,8 @@ export const projects = [
     imageWidth: 1536,
     imageHeight: 1024,
     tone: 'dark',
+    // The drawing has wide empty margins above and below, so the desktop print trims them.
+    trim: true,
   },
   {
     title: 'AI Product Discovery Architecture',
