@@ -47,6 +47,9 @@
   Career Finder is free with open sign-up (since December 2026), no longer invite-only.
 - Swiss Cyber Incident Map (https://swiss-cyber.luisangelparada.com) is his own public
   project on Cloudflare Workers and D1 (since January 2027). New entries need his approval.
+- pq-triage (https://github.com/tximpa91/pq-triage) is his own open-source Rust tool and
+  agent skill (v0.2.0, January 2027, MIT). It reads Python, JavaScript, TypeScript and Go.
+  It does not read Java or Rust yet, and a clean result is not proof of safety.
 - Do not invent other savings, performance gains, delivery percentages or endorsements.
 
 ## Architecture and important files

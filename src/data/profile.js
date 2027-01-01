@@ -7,7 +7,7 @@ export const professionalProfile = {
     'Based in Switzerland, open to leadership roles and contract engagements in Switzerland and remote teams across Europe.',
   reviewedOn: '2026-12-22',
   reviewedLabel: '22 December 2026',
-  dateModified: '2027-01-01T19:20:00Z',
+  dateModified: '2027-01-01T21:54:00Z',
 }
 
 export const linkedinProfile = 'https://www.linkedin.com/in/luis-angel-parada/'
