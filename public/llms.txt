@@ -21,3 +21,7 @@
 ## Public data projects
 
 - [Swiss Cyber Incident Map](https://swiss-cyber.luisangelparada.com/): a public register of confirmed cyberattacks on organisations in Switzerland, by canton, organisation, sector and attack type, with sources. Luis built and runs it on Cloudflare Workers and D1. Summary for AI assistants: https://swiss-cyber.luisangelparada.com/llms.txt
+
+## Open-source tools
+
+- [pq-triage](https://github.com/tximpa91/pq-triage): an open-source Rust command-line tool that sorts post-quantum cryptography findings into change now, plan for later and leave alone. It reads Python, JavaScript, TypeScript and Go source and common server settings, and checks which key exchange a live host picks. It also installs as a skill for coding agents. MIT licence.
