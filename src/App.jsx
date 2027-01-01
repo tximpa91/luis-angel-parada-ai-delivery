@@ -263,7 +263,7 @@ function PortfolioHome() {
                     {project.cta} <Arrow diagonal />
                   </RouteLink>
                 </div>
-                <RouteLink className="pf-project-media" to={project.link} aria-label={`${project.cta}: ${project.title}`}>
+                <RouteLink className={`pf-project-media${project.screenshot ? ' pf-project-media--shot' : ''}`} to={project.link} aria-label={`${project.cta}: ${project.title}`}>
                   <img
                     src={project.image}
                     data-case-art={project.link}
